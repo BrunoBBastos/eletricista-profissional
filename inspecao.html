@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspeção Visual Não-Invasiva — Eletricista Profissional</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #14284b;
+      --navy-soft: #1f3b6e;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 2.5rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      color: #fff;
+      padding: 1rem 1rem 1.2rem;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 0.9rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #fde68a;
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35em;
+      line-height: 1.25;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+
+    .pill.deadline {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.05rem 1.05rem;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.12em;
+      color: var(--navy);
+    }
+
+    .danger-card {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      color: var(--red-text);
+    }
+
+    .danger-card h2 {
+      color: var(--red-text);
+    }
+
+    .danger-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .danger-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.35rem;
+    }
+
+    /* Checklist mobile buttons */
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      margin-bottom: 0.7rem;
+      background: #f8fafc;
+    }
+
+    .check-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--navy);
+    }
+
+    .check-desc {
+      font-size: 0.9em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .opt-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 700;
+      padding: 0.55rem 0.35rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .opt-btn.active-sim { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .opt-btn.active-nao { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+    .opt-btn.active-nv  { background: #e2e8f0; border-color: #64748b; color: #334155; }
+
+    /* Visual SVG guide */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .visual-grid { grid-template-columns: 1fr; }
+    }
+
+    .visual-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .visual-box p {
+      margin: 0.45rem 0 0;
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+
+    /* Form / WhatsApp builder */
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9em;
+      margin: 0.65rem 0 0.25rem;
+      color: var(--navy);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .photo-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-top: 0.75rem;
+      background: #f8fafc;
+    }
+
+    .photo-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-block-head h3 {
+      margin: 0;
+      font-size: 0.98em;
+      color: var(--navy);
+    }
+
+    .btn-small {
+      font-family: inherit;
+      font-size: 0.82em;
+      padding: 0.3rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      font-size: 0.85em;
+      padding: 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .toast {
+      display: none;
+      background: #14532d;
+      color: #fff;
+      padding: 0.7rem 0.9rem;
+      border-radius: 9px;
+      margin-top: 0.6rem;
+      font-size: 0.9em;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .toast.show { display: block; }
+
+    .preview-box {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem;
+      margin-top: 0.65rem;
+      white-space: pre-wrap;
+      font-size: 0.86em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back-link" href="./index.html">← Voltar ao Cronograma da Turma</a>
+      <h1>🔍 "Olhar de Eletricista": Inspeção Visual Não-Invasiva</h1>
+      <div class="meta-pills">
+        <span class="pill">👤 Individual</span>
+        <span class="pill">📅 Lançamento: 19/12/2026</span>
+        <span class="pill deadline">⏰ Prazo: 08/01/2027</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- REGRA DE SEGURANÇA -->
+    <section class="card danger-card">
+      <h2>⚠️ REGRA DE OURO: SEGURANÇA E PRIVACIDADE</h2>
+      <ul class="danger-list">
+        <li><strong>SÓ OS OLHOS E A CÂMERA:</strong> É proibido abrir tampa de quadro (QDC), tirar espelho de tomada/interruptor ou tocar em qualquer fio.</li>
+        <li><strong>NÃO TESTE NEM DESMONTE NADA:</strong> Se vir fio solto ou disjuntor desligado, apenas fotografe à distância segura.</li>
+        <li><strong>PRIVACIDADE:</strong> Não fotografe rostos, documentos ou placas com endereço. Se não for na sua casa, peça permissão antes.</li>
+      </ul>
+    </section>
+
+    <!-- MISSÃO -->
+    <section class="card">
+      <h2>🎯 O que você vai fazer</h2>
+      <p style="margin-top:0;">
+        Escolha <strong>1 ou 2 ambientes reais</strong> (sua casa, casa de familiar com autorização ou trabalho) e faça <strong>3 a 5 fotos nítidas</strong> de pontos visíveis da instalação elétrica.
+      </p>
+      <p style="margin-bottom:0;">
+        <span class="step-badge">1</span> Marque o checklist abaixo observando o local.<br>
+        <span class="step-badge">2</span> Preencha os 3 pontos curtos de cada foto no fim da página.<br>
+        <span class="step-badge">3</span> Clique em <strong>Copiar para o WhatsApp</strong> e envie junto com as fotos até <strong>08/01/2027</strong> (debate em sala dia 09/01).
+      </p>
+    </section>
+
+    <!-- CHECKLIST INTERATIVO -->
+    <section class="card">
+      <h2>✅ Checklist Visual (5 Pontos)</h2>
+      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">
+        Toque para marcar o que você encontrou (fica salvo automaticamente neste celular):
+      </p>
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- REFERÊNCIAS VISUAIS -->
+    <section class="card">
+      <h2>👀 O que observar (sem abrir nada)</h2>
+      <div class="visual-grid">
+        <div class="visual-box">
+          <svg viewBox="0 0 240 120" width="100%" aria-label="Comparação tomada 2 pinos e 3 pinos">
+            <rect x="10" y="15" width="95" height="90" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="42" cy="60" r="7" fill="#0f172a"/>
+            <circle cx="73" cy="60" r="7" fill="#0f172a"/>
+            <text x="57" y="96" font-size="11" text-anchor="middle" fill="#b45309" font-weight="bold">2 pinos (antiga)</text>
+
+            <rect x="135" y="15" width="95" height="90" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+            <circle cx="166" cy="64" r="6" fill="#0f172a"/>
+            <circle cx="199" cy="64" r="6" fill="#0f172a"/>
+            <circle cx="182.5" cy="48" r="6" fill="#16a34a"/>
+            <text x="182.5" y="96" font-size="11" text-anchor="middle" fill="#166534" font-weight="bold">3 pinos + Terra</text>
+          </svg>
+          <p><strong>Tomadas e adaptadores:</strong> verifique se há padrão 3 pinos ou uso de benjamin ("T") em aparelhos fortes.</p>
+        </div>
+
+        <div class="visual-box">
+          <svg viewBox="0 0 240 120" width="100%" aria-label="Quadro fechado com DR e DPS">
+            <rect x="25" y="12" width="190" height="96" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <rect x="40" y="26" width="34" height="52" rx="4" fill="#fff" stroke="#64748b"/>
+            <rect x="49" y="45" width="16" height="12" fill="#0f172a"/>
+            <text x="57" y="92" font-size="10" text-anchor="middle" fill="#334155" font-weight="bold">Disjuntor</text>
+
+            <rect x="86" y="26" width="52" height="52" rx="4" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+            <circle cx="101" cy="39" r="6" fill="#2563eb"/>
+            <text x="101" y="42" font-size="8" text-anchor="middle" fill="#fff" font-weight="bold">T</text>
+            <rect x="115" y="45" width="14" height="12" fill="#0f172a"/>
+            <text x="112" y="92" font-size="10" text-anchor="middle" fill="#1e40af" font-weight="bold">DR (botão T)</text>
+
+            <rect x="150" y="26" width="46" height="52" rx="4" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+            <rect x="165" y="38" width="16" height="10" rx="2" fill="#22c55e"/>
+            <text x="173" y="92" font-size="10" text-anchor="middle" fill="#166534" font-weight="bold">DPS (visor)</text>
+          </svg>
+          <p><strong>Quadro fechado / portinhola:</strong> veja apenas se há etiquetas, botão "T" do DR e visor do DPS — <em>sem remover espelho</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GERADOR DE RESUMO PARA WHATSAPP -->
+    <section class="card">
+      <h2>📝 Preencher e Enviar junto com as Fotos</h2>
+      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">
+        Responda rapidinho aqui para gerar o texto pronto e colar no WhatsApp com suas fotos:
+      </p>
+
+      <label class="field-label" for="alunoNome">Seu Nome:</label>
+      <input type="text" id="alunoNome" placeholder="Ex.: João Silva" />
+
+      <div id="photosContainer"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="btnAddPhoto">➕ Adicionar mais uma foto (até 5)</button>
+        <button type="button" class="btn-primary" id="btnCopy">📋 Copiar Respostas para o WhatsApp</button>
+        <button type="button" class="btn-clear" id="btnClear">🗑️ Limpar rascunho</button>
+      </div>
+
+      <div class="toast" id="toastMsg">Texto copiado! Agora abra o WhatsApp, envie suas fotos e cole a mensagem.</div>
+      <div class="preview-box" id="previewBox"></div>
+    </section>
+  </main>
+
+  <script>
+    const CHECKLIST = [
+      {
+        id: "c1",
+        title: "1. Tomadas de 3 pinos (NBR 14136)",
+        desc: "A maioria das tomadas tem 3 pinos (ou há muitas antigas de 2 pinos/adaptadores)?"
+      },
+      {
+        id: "c2",
+        title: "2. Benjamins ('T') e extensões",
+        desc: "Há aparelhos fortes (micro-ondas, fritadeira, ferro, geladeira) ligados em 'T' ou extensão?"
+      },
+      {
+        id: "c3",
+        title: "3. Sinais físicos de risco",
+        desc: "Viu fio desencapado, emenda solta, tomada frouxa/derretida ou marca escura de aquecimento?"
+      },
+      {
+        id: "c4",
+        title: "4. Quadro (QDC) identificado e com DR/DPS",
+        desc: "Olhando pela portinhola (sem desmontar): há etiquetas, botão 'T' do DR ou visor de DPS?"
+      },
+      {
+        id: "c5",
+        title: "5. Sinais externos de aterramento",
+        desc: "Pelo lado de fora/padrão de entrada, dá para ver caixa de inspeção ou fio de aterramento?"
+      }
+    ];
+
+    const STORAGE_KEY = "ep_inspecao_rascunho_v1";
+    let state = loadState();
+
+    function defaultState() {
+      return {
+        nome: "",
+        checks: {},
+        fotos: [
+          { local: "", obs: "", melhoria: "" },
+          { local: "", obs: "", melhoria: "" },
+          { local: "", obs: "", melhoria: "" }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.fotos || !parsed.fotos.length) parsed.fotos = defaultState().fotos;
+        return parsed;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+      CHECKLIST.forEach(item => {
+        const val = state.checks[item.id] || "";
+        const div = document.createElement("div");
+        div.className = "check-item";
+        div.innerHTML = `
+          <strong>${item.title}</strong>
+          <div class="check-desc">${item.desc}</div>
+          <div class="opt-group">
+            <button type="button" class="opt-btn ${val === "Sim" ? "active-sim" : ""}" data-val="Sim">Sim</button>
+            <button type="button" class="opt-btn ${val === "Não" ? "active-nao" : ""}" data-val="Não">Não</button>
+            <button type="button" class="opt-btn ${val === "Não visível" ? "active-nv" : ""}" data-val="Não visível">Não visível</button>
+          </div>
+        `;
+        div.querySelectorAll(".opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.checks[item.id] = btn.dataset.val;
+            saveState();
+            renderChecklist();
+          });
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function renderPhotos() {
+      const container = document.getElementById("photosContainer");
+      container.innerHTML = "";
+      state.fotos.forEach((foto, idx) => {
+        const block = document.createElement("div");
+        block.className = "photo-block";
+        block.innerHTML = `
+          <div class="photo-block-head">
+            <h3>📷 Foto ${idx + 1}</h3>
+            ${state.fotos.length > 1 ? `<button type="button" class="btn-small" data-remove="${idx}">Remover</button>` : ""}
+          </div>
+          <label class="field-label">Onde está instalado? (Ex.: cozinha, área de serviço)</label>
+          <input type="text" data-idx="${idx}" data-field="local" value="${escapeAttr(foto.local)}" placeholder="Ex.: Cozinha (tomada da bancada)" />
+
+          <label class="field-label">O que observou de certo ou arriscado?</label>
+          <textarea data-idx="${idx}" data-field="obs" placeholder="Ex.: Micro-ondas e fritadeira ligados juntos em um benjamin">${escapeHtml(foto.obs)}</textarea>
+
+          <label class="field-label">Qual melhoria honesta você proporia ao cliente?</label>
+          <textarea data-idx="${idx}" data-field="melhoria" placeholder="Ex.: Retirar o benjamin e instalar tomada dedicada de 20 A">${escapeHtml(foto.melhoria)}</textarea>
+        `;
+        container.appendChild(block);
+      });
+
+      container.querySelectorAll("input, textarea").forEach(el => {
+        el.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          state.fotos[idx][field] = e.target.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.remove);
+          state.fotos.splice(idx, 1);
+          saveState();
+          renderPhotos();
+        });
+      });
+
+      document.getElementById("btnAddPhoto").style.display = state.fotos.length >= 5 ? "none" : "block";
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    function buildWhatsAppText() {
+      const nome = (state.nome || "").trim() || "(Seu Nome)";
+      let lines = [
+        `*Inspeção Visual Não-Invasiva — ${nome}*`,
+        "",
+        "*Checklist:*"
+      ];
+      CHECKLIST.forEach(item => {
+        lines.push(`- ${item.title}: ${state.checks[item.id] || "Não marcado"}`);
+      });
+      lines.push("", "*Fotos observadas:*");
+      state.fotos.forEach((f, idx) => {
+        if (!f.local.trim() && !f.obs.trim() && !f.melhoria.trim()) return;
+        lines.push(
+          `*Foto ${idx + 1}:* ${f.local.trim() || "—"}`,
+          `• Observação: ${f.obs.trim() || "—"}`,
+          `• Melhoria proposta: ${f.melhoria.trim() || "—"}`
+        );
+      });
+      return lines.join("\n");
+    }
+
+    document.getElementById("alunoNome").value = state.nome || "";
+    document.getElementById("alunoNome").addEventListener("input", (e) => {
+      state.nome = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("btnAddPhoto").addEventListener("click", () => {
+      if (state.fotos.length < 5) {
+        state.fotos.push({ local: "", obs: "", melhoria: "" });
+        saveState();
+        renderPhotos();
+      }
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const txt = buildWhatsAppText();
+      const preview = document.getElementById("previewBox");
+      const toast = document.getElementById("toastMsg");
+      preview.textContent = txt;
+      preview.style.display = "block";
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast.textContent = "✅ Texto copiado! Agora envie suas fotos no WhatsApp e cole esta mensagem.";
+      } catch {
+        toast.textContent = "Selecione e copie o texto abaixo para colar no WhatsApp:";
+      }
+      toast.classList.add("show");
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      if (confirm("Apagar o rascunho preenchido neste celular?")) {
+        state = defaultState();
+        saveState();
+        document.getElementById("alunoNome").value = "";
+        document.getElementById("previewBox").style.display = "none";
+        document.getElementById("toastMsg").classList.remove("show");
+        renderChecklist();
+        renderPhotos();
+      }
+    });
+
+    renderChecklist();
+    renderPhotos();
+  </script>
+</body>
+</html>
