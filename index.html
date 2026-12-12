@@ -558,7 +558,7 @@
         noDia: [
           "Grandezas elétricas, Lei de Ohm e exercícios em sala"
         ],
-        casa: "<strong>Lança (Casa):</strong> Caça às Placas de Casa → <strong>Prazo: 18/12/2026</strong> (1 dia antes da Aula 03)"
+        casa: "<strong>Lança (Casa):</strong> Caça às Placas de Casa → <strong>Prazo: 18/12/2026</strong> (1 dia antes da Aula 03)<br><a class=\"btn-link-mobile\" href=\"./caca-placas.html\">📱 Abrir ficha no celular</a>"
       },
       {
         id: 3, aula: "03", data: "19/12/2026", modulo: "Introdução à Eletricidade (2/2)",
@@ -699,27 +699,48 @@
 
     const ACTIVITIES = [
       {
+        id: "caca-placas",
+        title: "Caça às Placas de Casa",
+        sub: "Aulas 02 → 03 · Prazo: 18/12/2026",
+        html: `
+          <h2>🏷️ Caça às Placas de Casa</h2>
+          <p><strong>Lançamento:</strong> Aula 02 (12/12/2026) · <strong>Prazo de envio:</strong> 18/12/2026 · <strong>Debate:</strong> Aula 03 (19/12/2026)</p>
+          <div class="callout-danger">
+            <strong>⚠️ CUIDADOS DE SEGURANÇA:</strong><br>
+            1. <strong>Não desmonte nem desparafuse nada</strong> para achar a etiqueta.<br>
+            2. Se a placa de um aparelho pesado ficar atrás sem acesso fácil, escolha outro aparelho ou consulte o modelo pela internet.
+          </div>
+          <h3>O que fazer</h3>
+          <ol>
+            <li>Escolha <strong>5 aparelhos da sua casa</strong> (dê preferência a aparelhos potentes, como chuveiro, micro-ondas, airfryer, ferro, secador, ar-condicionado ou geladeira).</li>
+            <li>Anote da etiqueta: <strong>Tensão (V)</strong> e <strong>Potência (W)</strong>.</li>
+            <li>Calcule a corrente pela fórmula <strong>I = P ÷ V</strong>.</li>
+          </ol>
+          <p><a class="btn-link-mobile" href="./caca-placas.html">📱 Abrir versão interativa para celular (com conferência de cálculo e envio pelo WhatsApp)</a></p>
+        `
+      },
+      {
         id: "inspecao",
         title: "Inspeção Visual Não-Invasiva",
         sub: "Aulas 03 → 04 · Prazo: 08/01/2027",
         html: `
-          <h2>🔍 "Olhar de Eletricista": Inspeção Visual Não-Invasiva</h2>
+          <h2>🔍 Inspeção Visual Não-Invasiva</h2>
           <p><strong>Lançamento:</strong> Aula 03 (19/12/2026) · <strong>Prazo de envio:</strong> 08/01/2027 · <strong>Debate:</strong> Aula 04 (09/01/2027)</p>
           <div class="callout-danger">
             <strong>⚠️ REGRA DE OURO DE SEGURANÇA E PRIVACIDADE:</strong><br>
-            1. <strong>Só os olhos e a câmera:</strong> é proibido abrir tampa de QDC, tirar espelho de tomada ou tocar em fios.<br>
-            2. <strong>Não desmonte nem teste nada</strong> por conta própria.<br>
+            1. <strong>Só os olhos e a câmera:</strong> no quadro (QDC), pode abrir a portinhola externa de acesso aos disjuntores (que costuma ser segura), mas <strong>é proibido desmontar, desparafusar, remover a tampa interna/espelho ou tocar em fios</strong>.<br>
+            2. <strong>Não teste nem desmonte nada</strong> por conta própria.<br>
             3. <strong>Privacidade:</strong> não fotografe rostos, documentos ou placas de endereço; peça permissão se não for sua casa.
           </div>
           <h3>Checklist de 5 Pontos (3 a 5 fotos)</h3>
           <ol>
             <li><strong>Tomadas:</strong> padrão novo 3 pinos (NBR 14136) ou 2 pinos antigos/adaptadores?</li>
-            <li><strong>Benjamins ("T") e extensões:</strong> aparelhos de potência ligados em adaptadores?</li>
+            <li><strong>Benjamins ("T") e extensões:</strong> aparelhos potentes ligados em adaptadores?</li>
             <li><strong>Estado físico:</strong> fios expostos, tomada derretida/frouxa ou marcas de aquecimento?</li>
-            <li><strong>Quadro (por fora / portinhola externa sem desmontar):</strong> há identificação, DR (botão "T") ou DPS visível?</li>
+            <li><strong>Quadro (abrindo apenas a portinhola dos disjuntores, sem desmontar ou desparafusar):</strong> há identificação, DR (botão "T") ou DPS visível?</li>
             <li><strong>Sinais externos de aterramento:</strong> caixa de inspeção ou condutor visível próximo ao padrão?</li>
           </ol>
-          <p><strong>Para cada foto, responda curto:</strong> (1) Onde está instalado · (2) O que está certo ou arriscado · (3) Qual melhoria honesta você proporia como profissional.</p>
+          <p><strong>Para cada foto, responda:</strong> (1) Onde está instalado · (2) O que está certo ou arriscado.</p>
           <p><a class="btn-link-mobile" href="./inspecao.html">📱 Abrir versão interativa para celular (com checklist e envio pelo WhatsApp)</a></p>
           <div class="photo-slot">
             📷 <strong>Espaço reservado para fotos de exemplo</strong><br>

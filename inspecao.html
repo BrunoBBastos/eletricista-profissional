@@ -128,7 +128,6 @@
       margin-right: 0.35rem;
     }
 
-    /* Checklist mobile buttons */
     .check-item {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -172,32 +171,6 @@
     .opt-btn.active-nao { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
     .opt-btn.active-nv  { background: #e2e8f0; border-color: #64748b; color: #334155; }
 
-    /* Visual SVG guide */
-    .visual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-
-    @media (max-width: 560px) {
-      .visual-grid { grid-template-columns: 1fr; }
-    }
-
-    .visual-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-      background: #f8fafc;
-      text-align: center;
-    }
-
-    .visual-box p {
-      margin: 0.45rem 0 0;
-      font-size: 0.85em;
-      color: var(--muted);
-    }
-
-    /* Form / WhatsApp builder */
     label.field-label {
       display: block;
       font-weight: 700;
@@ -327,7 +300,7 @@
   <header>
     <div class="wrap">
       <a class="back-link" href="./index.html">← Voltar ao Cronograma da Turma</a>
-      <h1>🔍 "Olhar de Eletricista": Inspeção Visual Não-Invasiva</h1>
+      <h1>🔍 Inspeção Visual Não-Invasiva</h1>
       <div class="meta-pills">
         <span class="pill">👤 Individual</span>
         <span class="pill">📅 Lançamento: 19/12/2026</span>
@@ -341,7 +314,7 @@
     <section class="card danger-card">
       <h2>⚠️ REGRA DE OURO: SEGURANÇA E PRIVACIDADE</h2>
       <ul class="danger-list">
-        <li><strong>SÓ OS OLHOS E A CÂMERA:</strong> É proibido abrir tampa de quadro (QDC), tirar espelho de tomada/interruptor ou tocar em qualquer fio.</li>
+        <li><strong>SÓ OS OLHOS E A CÂMERA:</strong> No quadro de distribuição (QDC), você pode abrir a portinhola externa de acesso aos disjuntores (que costuma ser segura), mas <strong>é proibido desmontar, desparafusar, remover tampa interna/espelho ou tocar em qualquer fio</strong>.</li>
         <li><strong>NÃO TESTE NEM DESMONTE NADA:</strong> Se vir fio solto ou disjuntor desligado, apenas fotografe à distância segura.</li>
         <li><strong>PRIVACIDADE:</strong> Não fotografe rostos, documentos ou placas com endereço. Se não for na sua casa, peça permissão antes.</li>
       </ul>
@@ -355,7 +328,7 @@
       </p>
       <p style="margin-bottom:0;">
         <span class="step-badge">1</span> Marque o checklist abaixo observando o local.<br>
-        <span class="step-badge">2</span> Preencha os 3 pontos curtos de cada foto no fim da página.<br>
+        <span class="step-badge">2</span> Preencha os 2 pontos de cada foto no fim da página.<br>
         <span class="step-badge">3</span> Clique em <strong>Copiar para o WhatsApp</strong> e envie junto com as fotos até <strong>08/01/2027</strong> (debate em sala dia 09/01).
       </p>
     </section>
@@ -369,53 +342,11 @@
       <div id="checklistContainer"></div>
     </section>
 
-    <!-- REFERÊNCIAS VISUAIS -->
-    <section class="card">
-      <h2>👀 O que observar (sem abrir nada)</h2>
-      <div class="visual-grid">
-        <div class="visual-box">
-          <svg viewBox="0 0 240 120" width="100%" aria-label="Comparação tomada 2 pinos e 3 pinos">
-            <rect x="10" y="15" width="95" height="90" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
-            <circle cx="42" cy="60" r="7" fill="#0f172a"/>
-            <circle cx="73" cy="60" r="7" fill="#0f172a"/>
-            <text x="57" y="96" font-size="11" text-anchor="middle" fill="#b45309" font-weight="bold">2 pinos (antiga)</text>
-
-            <rect x="135" y="15" width="95" height="90" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
-            <circle cx="166" cy="64" r="6" fill="#0f172a"/>
-            <circle cx="199" cy="64" r="6" fill="#0f172a"/>
-            <circle cx="182.5" cy="48" r="6" fill="#16a34a"/>
-            <text x="182.5" y="96" font-size="11" text-anchor="middle" fill="#166534" font-weight="bold">3 pinos + Terra</text>
-          </svg>
-          <p><strong>Tomadas e adaptadores:</strong> verifique se há padrão 3 pinos ou uso de benjamin ("T") em aparelhos fortes.</p>
-        </div>
-
-        <div class="visual-box">
-          <svg viewBox="0 0 240 120" width="100%" aria-label="Quadro fechado com DR e DPS">
-            <rect x="25" y="12" width="190" height="96" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
-            <rect x="40" y="26" width="34" height="52" rx="4" fill="#fff" stroke="#64748b"/>
-            <rect x="49" y="45" width="16" height="12" fill="#0f172a"/>
-            <text x="57" y="92" font-size="10" text-anchor="middle" fill="#334155" font-weight="bold">Disjuntor</text>
-
-            <rect x="86" y="26" width="52" height="52" rx="4" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
-            <circle cx="101" cy="39" r="6" fill="#2563eb"/>
-            <text x="101" y="42" font-size="8" text-anchor="middle" fill="#fff" font-weight="bold">T</text>
-            <rect x="115" y="45" width="14" height="12" fill="#0f172a"/>
-            <text x="112" y="92" font-size="10" text-anchor="middle" fill="#1e40af" font-weight="bold">DR (botão T)</text>
-
-            <rect x="150" y="26" width="46" height="52" rx="4" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
-            <rect x="165" y="38" width="16" height="10" rx="2" fill="#22c55e"/>
-            <text x="173" y="92" font-size="10" text-anchor="middle" fill="#166534" font-weight="bold">DPS (visor)</text>
-          </svg>
-          <p><strong>Quadro fechado / portinhola:</strong> veja apenas se há etiquetas, botão "T" do DR e visor do DPS — <em>sem remover espelho</em>.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- GERADOR DE RESUMO PARA WHATSAPP -->
     <section class="card">
       <h2>📝 Preencher e Enviar junto com as Fotos</h2>
       <p style="margin-top:0; font-size:0.9em; color:var(--muted);">
-        Responda rapidinho aqui para gerar o texto pronto e colar no WhatsApp com suas fotos:
+        Preencha aqui para gerar o texto pronto e colar no WhatsApp com suas fotos:
       </p>
 
       <label class="field-label" for="alunoNome">Seu Nome:</label>
@@ -444,7 +375,7 @@
       {
         id: "c2",
         title: "2. Benjamins ('T') e extensões",
-        desc: "Há aparelhos fortes (micro-ondas, fritadeira, ferro, geladeira) ligados em 'T' ou extensão?"
+        desc: "Há aparelhos potentes (micro-ondas, fritadeira, ferro, geladeira) ligados em 'T' ou extensão?"
       },
       {
         id: "c3",
@@ -454,7 +385,7 @@
       {
         id: "c4",
         title: "4. Quadro (QDC) identificado e com DR/DPS",
-        desc: "Olhando pela portinhola (sem desmontar): há etiquetas, botão 'T' do DR ou visor de DPS?"
+        desc: "Abrindo apenas a portinhola de acesso aos disjuntores (sem desmontar ou desparafusar): há etiquetas, botão 'T' do DR ou visor de DPS?"
       },
       {
         id: "c5",
@@ -463,7 +394,7 @@
       }
     ];
 
-    const STORAGE_KEY = "ep_inspecao_rascunho_v1";
+    const STORAGE_KEY = "ep_inspecao_rascunho_v2";
     let state = loadState();
 
     function defaultState() {
@@ -471,9 +402,9 @@
         nome: "",
         checks: {},
         fotos: [
-          { local: "", obs: "", melhoria: "" },
-          { local: "", obs: "", melhoria: "" },
-          { local: "", obs: "", melhoria: "" }
+          { local: "", obs: "" },
+          { local: "", obs: "" },
+          { local: "", obs: "" }
         ]
       };
     }
@@ -537,9 +468,6 @@
 
           <label class="field-label">O que observou de certo ou arriscado?</label>
           <textarea data-idx="${idx}" data-field="obs" placeholder="Ex.: Micro-ondas e fritadeira ligados juntos em um benjamin">${escapeHtml(foto.obs)}</textarea>
-
-          <label class="field-label">Qual melhoria honesta você proporia ao cliente?</label>
-          <textarea data-idx="${idx}" data-field="melhoria" placeholder="Ex.: Retirar o benjamin e instalar tomada dedicada de 20 A">${escapeHtml(foto.melhoria)}</textarea>
         `;
         container.appendChild(block);
       });
@@ -585,11 +513,10 @@
       });
       lines.push("", "*Fotos observadas:*");
       state.fotos.forEach((f, idx) => {
-        if (!f.local.trim() && !f.obs.trim() && !f.melhoria.trim()) return;
+        if (!f.local.trim() && !f.obs.trim()) return;
         lines.push(
           `*Foto ${idx + 1}:* ${f.local.trim() || "—"}`,
-          `• Observação: ${f.obs.trim() || "—"}`,
-          `• Melhoria proposta: ${f.melhoria.trim() || "—"}`
+          `• Observação: ${f.obs.trim() || "—"}`
         );
       });
       return lines.join("\n");
@@ -603,7 +530,7 @@
 
     document.getElementById("btnAddPhoto").addEventListener("click", () => {
       if (state.fotos.length < 5) {
-        state.fotos.push({ local: "", obs: "", melhoria: "" });
+        state.fotos.push({ local: "", obs: "" });
         saveState();
         renderPhotos();
       }

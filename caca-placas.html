@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caça às Placas de Casa — Eletricista Profissional</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #14284b;
+      --navy-soft: #1f3b6e;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e3a8a;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 2.5rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      color: #fff;
+      padding: 1rem 1rem 1.2rem;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 0.9rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #fde68a;
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35em;
+      line-height: 1.25;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+
+    .pill.deadline {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.05rem;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.12em;
+      color: var(--navy);
+    }
+
+    .card h3 {
+      margin: 0.9rem 0 0.35rem;
+      font-size: 0.98em;
+      color: var(--navy);
+    }
+
+    .danger-card {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      color: var(--red-text);
+    }
+
+    .danger-card h2 {
+      color: var(--red-text);
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      margin-top: 0.65rem;
+      font-size: 0.94em;
+    }
+
+    .formula-box {
+      background: var(--blue-bg);
+      border-left: 5px solid #2563eb;
+      color: var(--blue-text);
+      padding: 0.85rem 0.95rem;
+      border-radius: 8px;
+      margin: 0.75rem 0;
+      font-size: 0.95em;
+    }
+
+    .formula-main {
+      font-size: 1.06em;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      margin-right: 0.3rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88em;
+      margin: 0.55rem 0 0.25rem;
+      color: var(--navy);
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 0.62rem 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .row-3 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .appliance-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-top: 0.8rem;
+      background: #f8fafc;
+    }
+
+    .appliance-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .appliance-head h3 {
+      margin: 0;
+      font-size: 0.98em;
+      color: var(--navy);
+    }
+
+    .btn-small {
+      font-family: inherit;
+      font-size: 0.82em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-check-calc {
+      margin-top: 0.65rem;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #2563eb;
+      background: #eff6ff;
+      color: #1e40af;
+      cursor: pointer;
+    }
+
+    .calc-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.88em;
+      line-height: 1.45;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .calc-feedback.ok { display: block; background: var(--green-bg); color: #14532d; border: 1px solid #86efac; }
+    .calc-feedback.warn { display: block; background: var(--amber-bg); color: #92400e; border: 1px solid #fcd34d; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      font-size: 0.85em;
+      padding: 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .toast {
+      display: none;
+      background: #14532d;
+      color: #fff;
+      padding: 0.7rem 0.9rem;
+      border-radius: 9px;
+      margin-top: 0.6rem;
+      font-size: 0.9em;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .toast.show { display: block; }
+
+    .preview-box {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem;
+      margin-top: 0.65rem;
+      white-space: pre-wrap;
+      font-size: 0.86em;
+    }
+
+    ul.clean {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+    ul.clean li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back-link" href="./index.html">← Voltar ao Cronograma da Turma</a>
+      <h1>🏷️ Caça às Placas de Casa</h1>
+      <div class="meta-pills">
+        <span class="pill">👤 Individual</span>
+        <span class="pill">📅 Lançamento: 12/12/2026</span>
+        <span class="pill deadline">⏰ Prazo: 18/12/2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SEGURANÇA -->
+    <section class="card danger-card">
+      <h2>⚠️ Cuidados de Segurança</h2>
+      <ul class="clean">
+        <li><strong>Não desmonte nem desparafuse nada</strong> para tentar achar a etiqueta.</li>
+        <li>Se precisar virar um aparelho pequeno para olhar embaixo ou na parte de trás, <strong>desligue e tire da tomada antes</strong>.</li>
+        <li><strong>Não arraste nem incline aparelhos pesados</strong> (geladeira, máquina de lavar, freezer) sozinho e não chegue perto de partes quentes ou ligadas (forno, chuveiro). Se a etiqueta estiver em local difícil, olhe dentro de portas/compartimentos, no manual/embalagem ou <strong>escolha outro aparelho</strong>.</li>
+        <li>Nunca manuseie aparelhos, cabos ou fontes com as mãos molhadas.</li>
+      </ul>
+    </section>
+
+    <!-- ONDE ENCONTRAR + OBRIGATORIEDADE -->
+    <section class="card">
+      <h2>🔎 Onde ficam essas informações — e por que existem</h2>
+
+      <h3>Onde procurar a etiqueta técnica</h3>
+      <ul class="clean">
+        <li>Na parte de trás, embaixo ou na lateral do aparelho;</li>
+        <li>No cabo de alimentação ou na fonte externa;</li>
+        <li>Dentro de portas ou compartimentos (em geladeiras, máquinas de lavar etc.);</li>
+        <li>Às vezes também no manual e na embalagem.</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>Por que isso é obrigatório no Brasil?</strong><br>
+        O <strong>Inmetro</strong> e as normas de segurança exigem que eletrodomésticos e aparelhos similares tragam marcações com tensão nominal, potência, corrente e características elétricas (Portaria Inmetro nº 148/2022 e regras relacionadas).<br><br>
+        <em>Não confunda:</em> a <strong>etiqueta de eficiência energética (ENCE/PBE)</strong> — aquela colorida de classificação <strong>A–G</strong> — mostra o consumo/eficiência e é obrigatória apenas em categorias específicas (geladeiras, ar-condicionado, TVs etc.). Já a etiqueta técnica elétrica é exigida como regra geral de segurança.
+      </div>
+
+      <div class="info-box">
+        <strong>Exceções e casos especiais:</strong>
+        <ul class="clean">
+          <li>Aparelhos muito simples, muito antigos ou fora do escopo de certificação podem não ter a marcação completa ou legível;</li>
+          <li>Alguns dispositivos a bateria ou de baixíssima potência trazem informações mais limitadas;</li>
+          <li>Em produtos importados irregulares ou sem conformidade, a etiqueta pode faltar ou estar incompleta (o que é irregular).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MISSÃO + FÓRMULAS -->
+    <section class="card">
+      <h2>🎯 O que você vai fazer (1 aparelho + foto)</h2>
+      <p style="margin-top:0;">
+        Escolha <strong>1 aparelho da sua casa</strong> (se quiser fazer de mais aparelhos, fique à vontade — há opção abaixo). Tire uma <strong>foto do aparelho</strong> (e, se der, da etiqueta também) e calcule <strong>quanto ele consome e gasta por mês</strong> na conta de luz!
+      </p>
+
+      <div class="formula-box">
+        <div class="formula-main">Passo a passo do cálculo (Tarifa local: R$ 1,03 / kWh)</div>
+        <div>
+          <span class="step-badge">1</span> <strong>Potência em kW:</strong> divida os Watts (W) por <code>1000</code>.<br>
+          <span class="step-badge">2</span> <strong>Tempo no mês (horas):</strong> <code>Horas/dia × Dias por semana × 4,3</code> *(~4,3 semanas no mês)*.<br>
+          <span class="step-badge">3</span> <strong>Consumo mensal (kWh):</strong> <code>Potência (kW) × Tempo no mês (h)</code>.<br>
+          <span class="step-badge">4</span> <strong>Gasto no mês (R$):</strong> <code>Consumo (kWh) × 1,03</code>.<br><br>
+          <em>Exemplo:</em> Airfryer de <strong>1500 W</strong> (<code>1,5 kW</code>) usada <strong>30 min/dia</strong> (<code>0,5 h</code>), <strong>5 dias/semana</strong>:<br>
+          • Tempo no mês = <code>0,5 × 5 × 4,3 = 10,75 h</code><br>
+          • Consumo = <code>1,5 × 10,75 = 16,13 kWh/mês</code><br>
+          • Gasto = <code>16,13 × R$ 1,03 = <strong>R$ 16,61 / mês</strong></code>
+        </div>
+      </div>
+      <p style="margin:0; font-size:0.88em; color:var(--muted);">
+        <em>Dica:</em> Se a etiqueta mostrar apenas Corrente (<code>A</code>) e Tensão (<code>V</code>), encontre a Potência antes fazendo <code>P = V × I</code>.
+      </p>
+    </section>
+
+    <!-- FORMULÁRIO INTERATIVO -->
+    <section class="card">
+      <h2>📝 Preencher, Conferir e Enviar até 18/12/2026</h2>
+      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">
+        Preencha abaixo, confira o gasto mensal pelo botão azul e envie no WhatsApp <strong>junto com a foto do aparelho</strong>.
+      </p>
+
+      <label class="field-label" for="alunoNome">Seu Nome:</label>
+      <input type="text" id="alunoNome" placeholder="Ex.: Maria Oliveira" />
+
+      <div id="appliancesContainer"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="btnAddItem">➕ Quero adicionar outro aparelho (opcional)</button>
+        <button type="button" class="btn-primary" id="btnCopy">📋 Copiar Respostas para o WhatsApp</button>
+        <button type="button" class="btn-clear" id="btnClear">🗑️ Limpar rascunho</button>
+      </div>
+
+      <div class="toast" id="toastMsg">Texto copiado! Agora envie no WhatsApp junto com a foto do aparelho.</div>
+      <div class="preview-box" id="previewBox"></div>
+    </section>
+  </main>
+
+  <script>
+    const TARIFA_KWH = 1.03;
+    const SEMANAS_MES = 4.3;
+    const STORAGE_KEY = "ep_caca_placas_v2";
+
+    let state = loadState();
+
+    function emptyItem() {
+      return {
+        aparelho: "",
+        v: "",
+        w: "",
+        horasDia: "",
+        minDia: "",
+        diasSem: "7",
+        gastoAluno: ""
+      };
+    }
+
+    function defaultState() {
+      return {
+        nome: "",
+        items: [emptyItem()]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.items || !parsed.items.length) parsed.items = [emptyItem()];
+        return parsed;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    function parseNum(val) {
+      const n = parseFloat(String(val || "").replace(",", "."));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function computeItem(item) {
+      const w = parseNum(item.w);
+      const h = parseNum(item.horasDia);
+      const m = parseNum(item.minDia);
+      const dias = parseNum(item.diasSem);
+      const hTotalDia = h + m / 60;
+      if (w <= 0 || hTotalDia <= 0 || dias <= 0) return null;
+      const kw = w / 1000;
+      const horasMes = hTotalDia * dias * SEMANAS_MES;
+      const kwhMes = kw * horasMes;
+      const custoMes = kwhMes * TARIFA_KWH;
+      return { kw, hTotalDia, horasMes, kwhMes, custoMes };
+    }
+
+    function renderItems() {
+      const container = document.getElementById("appliancesContainer");
+      container.innerHTML = "";
+
+      state.items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "appliance-block";
+        div.innerHTML = `
+          <div class="appliance-head">
+            <h3>🔌 Aparelho ${idx + 1}${idx === 0 ? " (obrigatório)" : " (opcional)"}</h3>
+            ${state.items.length > 1 ? `<button type="button" class="btn-small" data-remove="${idx}">Remover</button>` : ""}
+          </div>
+
+          <label class="field-label">Nome do aparelho:</label>
+          <input type="text" data-idx="${idx}" data-field="aparelho" value="${escapeAttr(item.aparelho)}" placeholder="Ex.: Chuveiro, Airfryer, Geladeira, Ventilador..." />
+
+          <div class="row-2">
+            <div>
+              <label class="field-label">Tensão da placa (V):</label>
+              <input type="text" inputmode="decimal" data-idx="${idx}" data-field="v" value="${escapeAttr(item.v)}" placeholder="Ex.: 220" />
+            </div>
+            <div>
+              <label class="field-label">Potência da placa (W):</label>
+              <input type="text" inputmode="decimal" data-idx="${idx}" data-field="w" value="${escapeAttr(item.w)}" placeholder="Ex.: 1500" />
+            </div>
+          </div>
+
+          <div class="row-3">
+            <div>
+              <label class="field-label">Uso/dia (horas):</label>
+              <input type="text" inputmode="decimal" data-idx="${idx}" data-field="horasDia" value="${escapeAttr(item.horasDia)}" placeholder="Ex.: 0 ou 2" />
+            </div>
+            <div>
+              <label class="field-label">+ Minutos/dia:</label>
+              <input type="text" inputmode="decimal" data-idx="${idx}" data-field="minDia" value="${escapeAttr(item.minDia)}" placeholder="Ex.: 30" />
+            </div>
+            <div>
+              <label class="field-label">Dias/semana:</label>
+              <select data-idx="${idx}" data-field="diasSem">
+                ${[1,2,3,4,5,6,7].map(d => `<option value="${d}" ${String(item.diasSem) === String(d) ? "selected" : ""}>${d} ${d === 1 ? "dia" : "dias"}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <label class="field-label">Seu cálculo de gasto mensal (R$):</label>
+          <input type="text" inputmode="decimal" data-idx="${idx}" data-field="gastoAluno" value="${escapeAttr(item.gastoAluno)}" placeholder="Ex.: 16,61 (calcule antes e confira abaixo!)" />
+
+          <button type="button" class="btn-check-calc" data-calc="${idx}">🧮 Conferir consumo (kWh) e gasto mensal (R$ 1,03/kWh)</button>
+          <div class="calc-feedback" id="fb-${idx}"></div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll("input, select").forEach(el => {
+        const evt = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(evt, (e) => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          state.items[idx][field] = e.target.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.remove);
+          state.items.splice(idx, 1);
+          saveState();
+          renderItems();
+        });
+      });
+
+      container.querySelectorAll("[data-calc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.calc);
+          const item = state.items[idx];
+          const res = computeItem(item);
+          const fb = document.getElementById("fb-" + idx);
+
+          if (!res) {
+            fb.className = "calc-feedback warn";
+            fb.innerHTML = "Preencha a <strong>Potência (W)</strong> e o <strong>tempo de uso por dia</strong> (horas ou minutos) para verificar.";
+            return;
+          }
+
+          const kwhStr = res.kwhMes.toFixed(2).replace(".", ",");
+          const custoStr = res.custoMes.toFixed(2).replace(".", ",");
+          const hMesStr = res.horasMes.toFixed(1).replace(".", ",");
+          const userGasto = parseNum(item.gastoAluno);
+
+          let statusHtml = "";
+          if (item.gastoAluno.trim() !== "") {
+            if (Math.abs(userGasto - res.custoMes) <= Math.max(0.8, res.custoMes * 0.08)) {
+              statusHtml = `<strong>✅ Seu cálculo bateu com o valor estimado!</strong><br>`;
+            } else {
+              statusHtml = `<strong>⚠️ Diferença encontrada:</strong> você informou R$ ${escapeHtml(item.gastoAluno)} — confira o passo a passo abaixo.<br>`;
+            }
+          }
+
+          fb.className = "calc-feedback ok";
+          fb.innerHTML = `
+            ${statusHtml}
+            • Potência: <strong>${res.kw.toFixed(3).replace(".", ",")} kW</strong><br>
+            • Tempo médio no mês: <strong>${hMesStr} h</strong> (${item.diasSem} d/sem × 4,3)<br>
+            • Consumo mensal: <strong>${kwhStr} kWh/mês</strong><br>
+            • Gasto estimado (R$ 1,03/kWh): <strong>R$ ${custoStr} / mês</strong>
+          `;
+        });
+      });
+
+      document.getElementById("btnAddItem").style.display = state.items.length >= 5 ? "none" : "block";
+    }
+
+    function buildWhatsAppText() {
+      const nome = (state.nome || "").trim() || "(Seu Nome)";
+      const lines = [
+        `*Caça às Placas de Casa — ${nome}*`,
+        "_(Foto do aparelho anexada)_",
+        ""
+      ];
+      state.items.forEach((it, idx) => {
+        if (!it.aparelho.trim() && !it.w.trim()) return;
+        const res = computeItem(it);
+        const h = parseNum(it.horasDia);
+        const m = parseNum(it.minDia);
+        const usoStr = `${h > 0 ? h + "h" : ""}${m > 0 ? (h > 0 ? " " : "") + m + "min" : ""}` || "—";
+        lines.push(
+          `*${idx + 1}. ${it.aparelho.trim() || "Aparelho"}*`,
+          `• Placa: ${it.v.trim() || "—"} V | ${it.w.trim() || "—"} W`,
+          `• Uso médio: ${usoStr}/dia, ${it.diasSem} dias/semana`,
+          `• Cálculo informado: R$ ${it.gastoAluno.trim() || "—"}/mês` +
+            (res ? ` (Conferência: ${res.kwhMes.toFixed(2).replace(".", ",")} kWh → R$ ${res.custoMes.toFixed(2).replace(".", ",")}/mês)` : "")
+        );
+      });
+      return lines.join("\n");
+    }
+
+    document.getElementById("alunoNome").value = state.nome || "";
+    document.getElementById("alunoNome").addEventListener("input", (e) => {
+      state.nome = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("btnAddItem").addEventListener("click", () => {
+      if (state.items.length < 5) {
+        state.items.push(emptyItem());
+        saveState();
+        renderItems();
+      }
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const txt = buildWhatsAppText();
+      const preview = document.getElementById("previewBox");
+      const toast = document.getElementById("toastMsg");
+      preview.textContent = txt;
+      preview.style.display = "block";
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast.textContent = "✅ Texto copiado! Envie no WhatsApp junto com a foto do aparelho.";
+      } catch {
+        toast.textContent = "Selecione e copie o texto abaixo e envie junto com a foto no WhatsApp:";
+      }
+      toast.classList.add("show");
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      if (confirm("Apagar os dados preenchidos neste celular?")) {
+        state = defaultState();
+        saveState();
+        document.getElementById("alunoNome").value = "";
+        document.getElementById("previewBox").style.display = "none";
+        document.getElementById("toastMsg").classList.remove("show");
+        renderItems();
+      }
+    });
+
+    renderItems();
+  </script>
+</body>
+</html>
