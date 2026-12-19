@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inspeção Visual Não-Invasiva — Eletricista Profissional</title>
+  <title>Siga a Energia — Eletricista Profissional</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -294,13 +294,22 @@
       white-space: pre-wrap;
       font-size: 0.86em;
     }
-  </style>
-</head>
+  
+    .chips { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .chip { font-family:inherit; font-size:0.9em; font-weight:700; padding:0.5rem 0.8rem; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; min-height:42px; }
+    .chip.on { background:var(--green-bg); border-color:var(--green); color:var(--green); }
+    .chip.on.nv { background:#e2e8f0; border-color:#64748b; color:#334155; }
+    .tip { background:var(--amber-bg); border-left:4px solid var(--amber); padding:0.7rem 0.8rem; border-radius:8px; font-size:0.92em; margin-top:0.7rem; color:#78350f; }
+    .look-list { margin:0.4rem 0 0; padding-left:1.2rem; }
+    .look-list li { margin-bottom:0.35rem; }
+    .qtitle { display:block; font-weight:700; color:var(--navy); margin:1rem 0 0.1rem; }
+    .qhelp { font-size:0.88em; color:var(--muted); margin-bottom:0.45rem; }
+  </style></head>
 <body>
   <header>
     <div class="wrap">
       <a class="back-link" href="./index.html">← Voltar ao Cronograma da Turma</a>
-      <h1>🔍 Inspeção Visual Não-Invasiva</h1>
+      <h1>⚡ Siga a Energia: da rua ao aterramento</h1>
       <div class="meta-pills">
         <span class="pill">👤 Individual</span>
         <span class="pill">📅 Lançamento: <!--AUTO:aula.3.data-->19/12/2026<!--/AUTO--></span>
@@ -310,261 +319,143 @@
   </header>
 
   <main class="wrap">
-    <!-- REGRA DE SEGURANÇA -->
     <section class="card danger-card">
-      <h2>⚠️ REGRA DE OURO: SEGURANÇA E PRIVACIDADE</h2>
+      <h2>⚠️ SÓ OLHAR E FOTOGRAFAR</h2>
       <ul class="danger-list">
-        <li><strong>SÓ OS OLHOS E A CÂMERA:</strong> No quadro de distribuição (QDC), você pode abrir a portinhola externa de acesso aos disjuntores (que costuma ser segura), mas <strong>é proibido desmontar, desparafusar, remover tampa interna/espelho ou tocar em qualquer fio</strong>.</li>
-        <li><strong>NÃO TESTE NEM DESMONTE NADA:</strong> Se vir fio solto ou disjuntor desligado, apenas fotografe à distância segura.</li>
-        <li><strong>PRIVACIDADE:</strong> Não fotografe rostos, documentos ou placas com endereço. Se não for na sua casa, peça permissão antes.</li>
+        <li><strong>Não abra, não toque, não mexa</strong> em medidor, caixa do padrão, quadro, fio, haste ou cabo de aterramento. Não suba em nada, não escave e não mova objetos para ver melhor.</li>
+        <li><strong>Fotografe de uma distância segura.</strong> Chão molhado, chuva, fio caído, faísca ou cheiro de queimado: <strong>não chegue perto</strong>. Afaste-se e avise o responsável.</li>
+        <li><strong>Fora de casa</strong> (praça, praia, festa, interior): só instalações de acesso livre ou com autorização do dono. Fique longe de palco, gerador e área isolada.</li>
+        <li><strong>Privacidade:</strong> sem pessoas, número da casa, placa de carro, nome ou número do cliente no medidor.</li>
       </ul>
     </section>
 
-    <!-- MISSÃO -->
     <section class="card">
       <h2>🎯 O que você vai fazer</h2>
-      <p style="margin-top:0;">
-        Escolha <strong>1 ou 2 ambientes reais</strong> (sua casa, casa de familiar com autorização ou trabalho) e faça <strong>3 a 5 fotos nítidas</strong> de pontos visíveis da instalação elétrica.
-      </p>
+      <p style="margin-top:0;">Descobrir <strong>como a energia chega</strong> até o lugar onde você está e <strong>procurar o aterramento</strong>. São <strong>2 fotos</strong> e uma ficha rápida.</p>
       <p style="margin-bottom:0;">
-        <span class="step-badge">1</span> Marque o checklist abaixo observando o local.<br>
-        <span class="step-badge">2</span> Preencha os 2 pontos de cada foto no fim da página.<br>
-        <span class="step-badge">3</span> Clique em <strong>Copiar para o WhatsApp</strong> e envie junto com as fotos até <strong>08/01/2027</strong> (debate em sala dia <!--AUTO:aula.4.data_curta-->09/01<!--/AUTO-->).
+        <span class="step-badge">1</span> <strong>Foto da entrada:</strong> o fio que vem do poste até o medidor ou a caixa de entrada. Em apartamento, o medidor ou o quadro de medidores, se estiver em área comum.<br>
+        <span class="step-badge">2</span> <strong>Foto do aterramento:</strong> a haste, a caixa de inspeção ou o cabo verde descendo ao chão. Se não achar, fotografe o lugar onde procurou. <strong>"Não achei" e "não sei" são respostas válidas.</strong><br>
+        <span class="step-badge">3</span> Preencha a ficha abaixo, toque em <strong>Copiar para o WhatsApp</strong> e mande junto com as fotos até <strong><!--AUTO:atividade.inspecao.prazo-->08/01/2027<!--/AUTO--></strong> (conversa em sala dia <!--AUTO:aula.4.data_curta-->09/01<!--/AUTO-->).
       </p>
+      <div class="tip">🎄 <strong>Fim de ano:</strong> vai passar as festas no interior, na praia, no sítio ou na casa de um parente? <strong>Pode fazer as mesmas 2 fotos lá no lugar da sua casa.</strong> Também vale uma praça ou um quiosque de acesso livre. Se quiser, mande as duas versões.</div>
     </section>
 
-    <!-- CHECKLIST INTERATIVO -->
     <section class="card">
-      <h2>✅ Checklist Visual (5 Pontos)</h2>
-      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">
-        Toque para marcar o que você encontrou (fica salvo automaticamente neste celular):
-      </p>
-      <div id="checklistContainer"></div>
+      <h2>🔎 Onde olhar</h2>
+      <ul class="look-list">
+        <li><strong>Entrada:</strong> o ramal (2, 3 ou 4 fios) sai do poste e chega a uma caixa na fachada ou no muro, onde fica o medidor.</li>
+        <li><strong>Haste:</strong> barra de metal enterrada, quase sempre perto do medidor ou do poste. Aparece como uma cabeça de cobre no chão ou dentro de uma caixinha redonda ou quadrada com tampa.</li>
+        <li><strong>Cabo de aterramento:</strong> fio verde, verde e amarelo ou cobre nu descendo da caixa do medidor para o chão.</li>
+        <li><strong>Apartamento:</strong> o aterramento costuma ficar no térreo ou no subsolo, nem sempre visível. Se não der para ver, responda "não sei".</li>
+      </ul>
+      <div class="tip">💡 Tomada de 3 pinos <strong>não prova</strong> que existe aterramento: o terceiro pino só vale se o fio terra estiver ligado. Não teste nada, só anote o que você sabe.</div>
     </section>
 
-    <!-- GERADOR DE RESUMO PARA WHATSAPP -->
     <section class="card">
-      <h2>📝 Preencher e Enviar junto com as Fotos</h2>
-      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">
-        Preencha aqui para gerar o texto pronto e colar no WhatsApp com suas fotos:
-      </p>
+      <h2>📝 Ficha rápida</h2>
+      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">Fica salva neste celular enquanto você preenche. Toque nas opções:</p>
 
-      <label class="field-label" for="alunoNome">Seu Nome:</label>
+      <label class="field-label" for="alunoNome">Seu nome:</label>
       <input type="text" id="alunoNome" placeholder="Ex.: João Silva" />
 
-      <div id="photosContainer"></div>
+      <div id="fichaContainer"></div>
+
+      <label class="qtitle" for="notaTxt">O que mais chamou sua atenção? (opcional)</label>
+      <textarea id="notaTxt" placeholder="Ex.: a haste estava dentro de uma caixinha com tampa; o poste tinha fios demais"></textarea>
 
       <div class="actions">
-        <button type="button" class="btn-secondary" id="btnAddPhoto">➕ Adicionar mais uma foto (até 5)</button>
-        <button type="button" class="btn-primary" id="btnCopy">📋 Copiar Respostas para o WhatsApp</button>
+        <button type="button" class="btn-primary" id="btnCopy">📋 Copiar para o WhatsApp</button>
         <button type="button" class="btn-clear" id="btnClear">🗑️ Limpar rascunho</button>
       </div>
-
-      <div class="toast" id="toastMsg">Texto copiado! Agora abra o WhatsApp, envie suas fotos e cole a mensagem.</div>
+      <div class="toast" id="toastMsg">Texto copiado!</div>
       <div class="preview-box" id="previewBox"></div>
     </section>
   </main>
 
   <script>
-    const CHECKLIST = [
-      {
-        id: "c1",
-        title: "1. Tomadas de 3 pinos (NBR 14136)",
-        desc: "A maioria das tomadas tem 3 pinos (ou há muitas antigas de 2 pinos/adaptadores)?"
-      },
-      {
-        id: "c2",
-        title: "2. Benjamins ('T') e extensões",
-        desc: "Há aparelhos potentes (micro-ondas, fritadeira, ferro, geladeira) ligados em 'T' ou extensão?"
-      },
-      {
-        id: "c3",
-        title: "3. Sinais físicos de risco",
-        desc: "Viu fio desencapado, emenda solta, tomada frouxa/derretida ou marca escura de aquecimento?"
-      },
-      {
-        id: "c4",
-        title: "4. Quadro (QDC) identificado e com DR/DPS",
-        desc: "Abrindo apenas a portinhola de acesso aos disjuntores (sem desmontar ou desparafusar): há etiquetas, botão 'T' do DR ou visor de DPS?"
-      },
-      {
-        id: "c5",
-        title: "5. Sinais externos de aterramento",
-        desc: "Pelo lado de fora/padrão de entrada, dá para ver caixa de inspeção ou fio de aterramento?"
-      }
+    const PERGUNTAS = [
+      { id: "onde", titulo: "1. Onde você fotografou?", ajuda: "", opcoes: ["Minha casa", "Meu apartamento", "Casa de familiar", "Sítio / interior", "Praia / praça / festa", "Outro"] },
+      { id: "chegada", titulo: "2. Como a energia chega?", ajuda: "Pelo ar (fios do poste) ou por baixo da terra?", opcoes: ["Pelo ar", "Subterrânea", "Não sei"] },
+      { id: "fios", titulo: "3. Quantos fios chegam do poste?", ajuda: "Conte os cabos do ramal, de cima do poste até a casa. Dica: 2 fios é monofásico, 3 é bifásico, 4 é trifásico.", opcoes: ["2 fios", "3 fios", "4 fios", "Não sei"] },
+      { id: "achou", titulo: "4. Achei aterramento?", ajuda: "Haste, caixa de inspeção ou cabo descendo ao chão.", opcoes: ["Sim", "Não achei", "Não sei"] },
+      { id: "oque", titulo: "5. O que eu vi do aterramento?", ajuda: "Se não achou, deixe em branco.", opcoes: ["Haste", "Caixa de inspeção", "Cabo descendo", "Outro"] },
+      { id: "hastes", titulo: "6. Quantas hastes vi?", ajuda: "Se não viu nenhuma, deixe em branco.", opcoes: ["1", "2", "3 ou mais", "Não sei"] },
+      { id: "tem", titulo: "7. O lugar tem aterramento?", ajuda: "Na sua opinião. Pode ser \"não sei\".", opcoes: ["Sim", "Não", "Não sei"] }
     ];
-
-    const STORAGE_KEY = "ep_inspecao_rascunho_v2";
+    const STORAGE_KEY = "ep_energia_rascunho_v1";
     let state = loadState();
 
-    function defaultState() {
-      return {
-        nome: "",
-        checks: {},
-        fotos: [
-          { local: "", obs: "" },
-          { local: "", obs: "" },
-          { local: "", obs: "" }
-        ]
-      };
-    }
-
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        if (!parsed.fotos || !parsed.fotos.length) parsed.fotos = defaultState().fotos;
-        return parsed;
-      } catch {
-        return defaultState();
-      }
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return { nome: "", r: {}, nota: "" };
     }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById("checklistContainer");
-      container.innerHTML = "";
-      CHECKLIST.forEach(item => {
-        const val = state.checks[item.id] || "";
-        const div = document.createElement("div");
-        div.className = "check-item";
-        div.innerHTML = `
-          <strong>${item.title}</strong>
-          <div class="check-desc">${item.desc}</div>
-          <div class="opt-group">
-            <button type="button" class="opt-btn ${val === "Sim" ? "active-sim" : ""}" data-val="Sim">Sim</button>
-            <button type="button" class="opt-btn ${val === "Não" ? "active-nao" : ""}" data-val="Não">Não</button>
-            <button type="button" class="opt-btn ${val === "Não visível" ? "active-nv" : ""}" data-val="Não visível">Não visível</button>
-          </div>
-        `;
-        div.querySelectorAll(".opt-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            state.checks[item.id] = btn.dataset.val;
-            saveState();
-            renderChecklist();
+    function renderFicha() {
+      const box = document.getElementById("fichaContainer");
+      box.innerHTML = "";
+      PERGUNTAS.forEach(p => {
+        const wrap = document.createElement("div");
+        const t = document.createElement("span"); t.className = "qtitle"; t.textContent = p.titulo; wrap.appendChild(t);
+        if (p.ajuda) { const h = document.createElement("div"); h.className = "qhelp"; h.textContent = p.ajuda; wrap.appendChild(h); }
+        const chips = document.createElement("div"); chips.className = "chips";
+        p.opcoes.forEach(o => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (state.r[p.id] === o ? " on" + (o.indexOf("Não") === 0 ? " nv" : "") : "");
+          b.textContent = o;
+          b.addEventListener("click", () => {
+            state.r[p.id] = (state.r[p.id] === o) ? "" : o;
+            saveState(); renderFicha();
           });
+          chips.appendChild(b);
         });
-        container.appendChild(div);
+        wrap.appendChild(chips);
+        box.appendChild(wrap);
       });
     }
 
-    function renderPhotos() {
-      const container = document.getElementById("photosContainer");
-      container.innerHTML = "";
-      state.fotos.forEach((foto, idx) => {
-        const block = document.createElement("div");
-        block.className = "photo-block";
-        block.innerHTML = `
-          <div class="photo-block-head">
-            <h3>📷 Foto ${idx + 1}</h3>
-            ${state.fotos.length > 1 ? `<button type="button" class="btn-small" data-remove="${idx}">Remover</button>` : ""}
-          </div>
-          <label class="field-label">Onde está instalado? (Ex.: cozinha, área de serviço)</label>
-          <input type="text" data-idx="${idx}" data-field="local" value="${escapeAttr(foto.local)}" placeholder="Ex.: Cozinha (tomada da bancada)" />
-
-          <label class="field-label">O que observou de certo ou arriscado?</label>
-          <textarea data-idx="${idx}" data-field="obs" placeholder="Ex.: Micro-ondas e fritadeira ligados juntos em um benjamin">${escapeHtml(foto.obs)}</textarea>
-        `;
-        container.appendChild(block);
-      });
-
-      container.querySelectorAll("input, textarea").forEach(el => {
-        el.addEventListener("input", (e) => {
-          const idx = Number(e.target.dataset.idx);
-          const field = e.target.dataset.field;
-          state.fotos[idx][field] = e.target.value;
-          saveState();
-        });
-      });
-
-      container.querySelectorAll("[data-remove]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.remove);
-          state.fotos.splice(idx, 1);
-          saveState();
-          renderPhotos();
-        });
-      });
-
-      document.getElementById("btnAddPhoto").style.display = state.fotos.length >= 5 ? "none" : "block";
-    }
-
-    function escapeHtml(str) {
-      return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/"/g, "&quot;");
-    }
-
-    function buildWhatsAppText() {
-      const nome = (state.nome || "").trim() || "(Seu Nome)";
-      let lines = [
-        `*Inspeção Visual Não-Invasiva — ${nome}*`,
-        "",
-        "*Checklist:*"
+    function buildText() {
+      const nome = (state.nome || "").trim() || "(Seu nome)";
+      const v = id => state.r[id] || "—";
+      const L = [
+        "*Siga a Energia — " + nome + "*", "",
+        "• Onde: " + v("onde"),
+        "• Como chega: " + v("chegada"),
+        "• Fios do poste: " + v("fios"),
+        "• Achei aterramento: " + v("achou"),
+        "• O que vi: " + v("oque"),
+        "• Hastes: " + v("hastes"),
+        "• Tem aterramento: " + v("tem")
       ];
-      CHECKLIST.forEach(item => {
-        lines.push(`- ${item.title}: ${state.checks[item.id] || "Não marcado"}`);
-      });
-      lines.push("", "*Fotos observadas:*");
-      state.fotos.forEach((f, idx) => {
-        if (!f.local.trim() && !f.obs.trim()) return;
-        lines.push(
-          `*Foto ${idx + 1}:* ${f.local.trim() || "—"}`,
-          `• Observação: ${f.obs.trim() || "—"}`
-        );
-      });
-      return lines.join("\n");
+      if ((state.nota || "").trim()) L.push("• Chamou atenção: " + state.nota.trim());
+      L.push("", "(fotos em anexo)");
+      return L.join("\n");
     }
 
-    document.getElementById("alunoNome").value = state.nome || "";
-    document.getElementById("alunoNome").addEventListener("input", (e) => {
-      state.nome = e.target.value;
-      saveState();
-    });
-
-    document.getElementById("btnAddPhoto").addEventListener("click", () => {
-      if (state.fotos.length < 5) {
-        state.fotos.push({ local: "", obs: "" });
-        saveState();
-        renderPhotos();
-      }
-    });
+    const nomeEl = document.getElementById("alunoNome"), notaEl = document.getElementById("notaTxt");
+    nomeEl.value = state.nome || ""; notaEl.value = state.nota || "";
+    nomeEl.addEventListener("input", e => { state.nome = e.target.value; saveState(); });
+    notaEl.addEventListener("input", e => { state.nota = e.target.value; saveState(); });
 
     document.getElementById("btnCopy").addEventListener("click", async () => {
-      const txt = buildWhatsAppText();
-      const preview = document.getElementById("previewBox");
-      const toast = document.getElementById("toastMsg");
-      preview.textContent = txt;
-      preview.style.display = "block";
-      try {
-        await navigator.clipboard.writeText(txt);
-        toast.textContent = "✅ Texto copiado! Agora envie suas fotos no WhatsApp e cole esta mensagem.";
-      } catch {
-        toast.textContent = "Selecione e copie o texto abaixo para colar no WhatsApp:";
-      }
+      const txt = buildText();
+      const pv = document.getElementById("previewBox"), toast = document.getElementById("toastMsg");
+      pv.textContent = txt; pv.style.display = "block";
+      try { await navigator.clipboard.writeText(txt); toast.textContent = "✅ Texto copiado! Abra o WhatsApp, envie as 2 fotos e cole esta mensagem."; }
+      catch (e) { toast.textContent = "Selecione e copie o texto abaixo para colar no WhatsApp:"; }
       toast.classList.add("show");
     });
-
     document.getElementById("btnClear").addEventListener("click", () => {
       if (confirm("Apagar o rascunho preenchido neste celular?")) {
-        state = defaultState();
-        saveState();
-        document.getElementById("alunoNome").value = "";
+        state = { nome: "", r: {}, nota: "" }; saveState();
+        nomeEl.value = ""; notaEl.value = "";
         document.getElementById("previewBox").style.display = "none";
         document.getElementById("toastMsg").classList.remove("show");
-        renderChecklist();
-        renderPhotos();
+        renderFicha();
       }
     });
-
-    renderChecklist();
-    renderPhotos();
+    renderFicha();
   </script>
 </body>
 </html>

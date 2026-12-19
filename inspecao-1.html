@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siga a Energia — Eletricista Profissional</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #14284b;
+      --navy-soft: #1f3b6e;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 2.5rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      color: #fff;
+      padding: 1rem 1rem 1.2rem;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 0.9rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #fde68a;
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35em;
+      line-height: 1.25;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+
+    .pill.deadline {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.05rem 1.05rem;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.12em;
+      color: var(--navy);
+    }
+
+    .danger-card {
+      background: var(--red-bg);
+      border: 2px solid var(--red);
+      color: var(--red-text);
+    }
+
+    .danger-card h2 {
+      color: var(--red-text);
+    }
+
+    .danger-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .danger-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78em;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.35rem;
+    }
+
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      margin-bottom: 0.7rem;
+      background: #f8fafc;
+    }
+
+    .check-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--navy);
+    }
+
+    .check-desc {
+      font-size: 0.9em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .opt-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 700;
+      padding: 0.55rem 0.35rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .opt-btn.active-sim { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .opt-btn.active-nao { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+    .opt-btn.active-nv  { background: #e2e8f0; border-color: #64748b; color: #334155; }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9em;
+      margin: 0.65rem 0 0.25rem;
+      color: var(--navy);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .photo-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-top: 0.75rem;
+      background: #f8fafc;
+    }
+
+    .photo-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .photo-block-head h3 {
+      margin: 0;
+      font-size: 0.98em;
+      color: var(--navy);
+    }
+
+    .btn-small {
+      font-family: inherit;
+      font-size: 0.82em;
+      padding: 0.3rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 1em;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 0.94em;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-clear {
+      font-family: inherit;
+      font-size: 0.85em;
+      padding: 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .toast {
+      display: none;
+      background: #14532d;
+      color: #fff;
+      padding: 0.7rem 0.9rem;
+      border-radius: 9px;
+      margin-top: 0.6rem;
+      font-size: 0.9em;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .toast.show { display: block; }
+
+    .preview-box {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem;
+      margin-top: 0.65rem;
+      white-space: pre-wrap;
+      font-size: 0.86em;
+    }
+  
+    .chips { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .chip { font-family:inherit; font-size:0.9em; font-weight:700; padding:0.5rem 0.8rem; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; min-height:42px; }
+    .chip.on { background:var(--green-bg); border-color:var(--green); color:var(--green); }
+    .chip.on.nv { background:#e2e8f0; border-color:#64748b; color:#334155; }
+    .tip { background:var(--amber-bg); border-left:4px solid var(--amber); padding:0.7rem 0.8rem; border-radius:8px; font-size:0.92em; margin-top:0.7rem; color:#78350f; }
+    .look-list { margin:0.4rem 0 0; padding-left:1.2rem; }
+    .look-list li { margin-bottom:0.35rem; }
+    .qtitle { display:block; font-weight:700; color:var(--navy); margin:1rem 0 0.1rem; }
+    .qhelp { font-size:0.88em; color:var(--muted); margin-bottom:0.45rem; }
+  </style></head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back-link" href="./index.html">← Voltar ao Cronograma da Turma</a>
+      <h1>⚡ Siga a Energia: da rua ao aterramento</h1>
+      <div class="meta-pills">
+        <span class="pill">👤 Individual</span>
+        <span class="pill">📅 Lançamento: <!--AUTO:aula.3.data-->19/12/2026<!--/AUTO--></span>
+        <span class="pill deadline">⏰ Prazo: <!--AUTO:atividade.inspecao.prazo-->08/01/2027<!--/AUTO--></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card danger-card">
+      <h2>⚠️ SÓ OLHAR E FOTOGRAFAR</h2>
+      <ul class="danger-list">
+        <li><strong>Não abra, não toque, não mexa</strong> em medidor, caixa do padrão, quadro, fio, haste ou cabo de aterramento. Não suba em nada, não escave e não mova objetos para ver melhor.</li>
+        <li><strong>Fotografe de uma distância segura.</strong> Chão molhado, chuva, fio caído, faísca ou cheiro de queimado: <strong>não chegue perto</strong>. Afaste-se e avise o responsável.</li>
+        <li><strong>Fora de casa</strong> (praça, praia, festa, interior): só instalações de acesso livre ou com autorização do dono. Fique longe de palco, gerador e área isolada.</li>
+        <li><strong>Privacidade:</strong> sem pessoas, número da casa, placa de carro, nome ou número do cliente no medidor.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🎯 O que você vai fazer</h2>
+      <p style="margin-top:0;">Descobrir <strong>como a energia chega</strong> até o lugar onde você está e <strong>procurar o aterramento</strong>. São <strong>2 fotos</strong> e uma ficha rápida.</p>
+      <p style="margin-bottom:0;">
+        <span class="step-badge">1</span> <strong>Foto da entrada:</strong> o fio que vem do poste até o medidor ou a caixa de entrada. Em apartamento, o medidor ou o quadro de medidores, se estiver em área comum.<br>
+        <span class="step-badge">2</span> <strong>Foto do aterramento:</strong> a haste, a caixa de inspeção ou o cabo verde descendo ao chão. Se não achar, fotografe o lugar onde procurou. <strong>"Não achei" e "não sei" são respostas válidas.</strong><br>
+        <span class="step-badge">3</span> Preencha a ficha abaixo, toque em <strong>Copiar para o WhatsApp</strong> e mande junto com as fotos até <strong><!--AUTO:atividade.inspecao.prazo-->08/01/2027<!--/AUTO--></strong> (conversa em sala dia <!--AUTO:aula.4.data_curta-->09/01<!--/AUTO-->).
+      </p>
+      <div class="tip">🎄 <strong>Fim de ano:</strong> vai passar as festas no interior, na praia, no sítio ou na casa de um parente? <strong>Pode fazer as mesmas 2 fotos lá no lugar da sua casa.</strong> Também vale uma praça ou um quiosque de acesso livre. Se quiser, mande as duas versões.</div>
+    </section>
+
+    <section class="card">
+      <h2>🔎 Onde olhar</h2>
+      <ul class="look-list">
+        <li><strong>Entrada:</strong> o ramal (2, 3 ou 4 fios) sai do poste e chega a uma caixa na fachada ou no muro, onde fica o medidor.</li>
+        <li><strong>Haste:</strong> barra de metal enterrada, quase sempre perto do medidor ou do poste. Aparece como uma cabeça de cobre no chão ou dentro de uma caixinha redonda ou quadrada com tampa.</li>
+        <li><strong>Cabo de aterramento:</strong> fio verde, verde e amarelo ou cobre nu descendo da caixa do medidor para o chão.</li>
+        <li><strong>Apartamento:</strong> o aterramento costuma ficar no térreo ou no subsolo, nem sempre visível. Se não der para ver, responda "não sei".</li>
+      </ul>
+      <div class="tip">💡 Tomada de 3 pinos <strong>não prova</strong> que existe aterramento: o terceiro pino só vale se o fio terra estiver ligado. Não teste nada, só anote o que você sabe.</div>
+    </section>
+
+    <section class="card">
+      <h2>📝 Ficha rápida</h2>
+      <p style="margin-top:0; font-size:0.9em; color:var(--muted);">Fica salva neste celular enquanto você preenche. Toque nas opções:</p>
+
+      <label class="field-label" for="alunoNome">Seu nome:</label>
+      <input type="text" id="alunoNome" placeholder="Ex.: João Silva" />
+
+      <div id="fichaContainer"></div>
+
+      <label class="qtitle" for="notaTxt">O que mais chamou sua atenção? (opcional)</label>
+      <textarea id="notaTxt" placeholder="Ex.: a haste estava dentro de uma caixinha com tampa; o poste tinha fios demais"></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnCopy">📋 Copiar para o WhatsApp</button>
+        <button type="button" class="btn-clear" id="btnClear">🗑️ Limpar rascunho</button>
+      </div>
+      <div class="toast" id="toastMsg">Texto copiado!</div>
+      <div class="preview-box" id="previewBox"></div>
+    </section>
+  </main>
+
+  <script>
+    const PERGUNTAS = [
+      { id: "onde", titulo: "1. Onde você fotografou?", ajuda: "", opcoes: ["Minha casa", "Meu apartamento", "Casa de familiar", "Sítio / interior", "Praia / praça / festa", "Outro"] },
+      { id: "chegada", titulo: "2. Como a energia chega?", ajuda: "Pelo ar (fios do poste) ou por baixo da terra?", opcoes: ["Pelo ar", "Subterrânea", "Não sei"] },
+      { id: "fios", titulo: "3. Quantos fios chegam do poste?", ajuda: "Conte os cabos do ramal, de cima do poste até a casa. Dica: 2 fios é monofásico, 3 é bifásico, 4 é trifásico.", opcoes: ["2 fios", "3 fios", "4 fios", "Não sei"] },
+      { id: "achou", titulo: "4. Achei aterramento?", ajuda: "Haste, caixa de inspeção ou cabo descendo ao chão.", opcoes: ["Sim", "Não achei", "Não sei"] },
+      { id: "oque", titulo: "5. O que eu vi do aterramento?", ajuda: "Se não achou, deixe em branco.", opcoes: ["Haste", "Caixa de inspeção", "Cabo descendo", "Outro"] },
+      { id: "hastes", titulo: "6. Quantas hastes vi?", ajuda: "Se não viu nenhuma, deixe em branco.", opcoes: ["1", "2", "3 ou mais", "Não sei"] },
+      { id: "tem", titulo: "7. O lugar tem aterramento?", ajuda: "Na sua opinião. Pode ser \"não sei\".", opcoes: ["Sim", "Não", "Não sei"] }
+    ];
+    const STORAGE_KEY = "ep_energia_rascunho_v1";
+    let state = loadState();
+
+    function loadState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return { nome: "", r: {}, nota: "" };
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function renderFicha() {
+      const box = document.getElementById("fichaContainer");
+      box.innerHTML = "";
+      PERGUNTAS.forEach(p => {
+        const wrap = document.createElement("div");
+        const t = document.createElement("span"); t.className = "qtitle"; t.textContent = p.titulo; wrap.appendChild(t);
+        if (p.ajuda) { const h = document.createElement("div"); h.className = "qhelp"; h.textContent = p.ajuda; wrap.appendChild(h); }
+        const chips = document.createElement("div"); chips.className = "chips";
+        p.opcoes.forEach(o => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (state.r[p.id] === o ? " on" + (o.indexOf("Não") === 0 ? " nv" : "") : "");
+          b.textContent = o;
+          b.addEventListener("click", () => {
+            state.r[p.id] = (state.r[p.id] === o) ? "" : o;
+            saveState(); renderFicha();
+          });
+          chips.appendChild(b);
+        });
+        wrap.appendChild(chips);
+        box.appendChild(wrap);
+      });
+    }
+
+    function buildText() {
+      const nome = (state.nome || "").trim() || "(Seu nome)";
+      const v = id => state.r[id] || "—";
+      const L = [
+        "*Siga a Energia — " + nome + "*", "",
+        "• Onde: " + v("onde"),
+        "• Como chega: " + v("chegada"),
+        "• Fios do poste: " + v("fios"),
+        "• Achei aterramento: " + v("achou"),
+        "• O que vi: " + v("oque"),
+        "• Hastes: " + v("hastes"),
+        "• Tem aterramento: " + v("tem")
+      ];
+      if ((state.nota || "").trim()) L.push("• Chamou atenção: " + state.nota.trim());
+      L.push("", "(fotos em anexo)");
+      return L.join("\n");
+    }
+
+    const nomeEl = document.getElementById("alunoNome"), notaEl = document.getElementById("notaTxt");
+    nomeEl.value = state.nome || ""; notaEl.value = state.nota || "";
+    nomeEl.addEventListener("input", e => { state.nome = e.target.value; saveState(); });
+    notaEl.addEventListener("input", e => { state.nota = e.target.value; saveState(); });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const txt = buildText();
+      const pv = document.getElementById("previewBox"), toast = document.getElementById("toastMsg");
+      pv.textContent = txt; pv.style.display = "block";
+      try { await navigator.clipboard.writeText(txt); toast.textContent = "✅ Texto copiado! Abra o WhatsApp, envie as 2 fotos e cole esta mensagem."; }
+      catch (e) { toast.textContent = "Selecione e copie o texto abaixo para colar no WhatsApp:"; }
+      toast.classList.add("show");
+    });
+    document.getElementById("btnClear").addEventListener("click", () => {
+      if (confirm("Apagar o rascunho preenchido neste celular?")) {
+        state = { nome: "", r: {}, nota: "" }; saveState();
+        nomeEl.value = ""; notaEl.value = "";
+        document.getElementById("previewBox").style.display = "none";
+        document.getElementById("toastMsg").classList.remove("show");
+        renderFicha();
+      }
+    });
+    renderFicha();
+  </script>
+</body>
+</html>

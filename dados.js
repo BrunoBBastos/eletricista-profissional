@@ -54,7 +54,7 @@ const SCHEDULE = [
       "<strong>Debate:</strong> Caça às Placas de Casa",
       "Circuitos e prática de medição"
     ],
-    "casa": "<strong>Lança (Casa):</strong> Inspeção Visual Não-Invasiva → <strong>Prazo: 08/01/2027</strong> (1 dia antes da Aula 04)<br><a class=\"btn-link-mobile\" href=\"./inspecao.html\">📱 Abrir ficha no celular</a>"
+    "casa": "<strong>Lança (Casa):</strong> Siga a Energia: da rua ao aterramento → <strong>Prazo: 08/01/2027</strong> (1 dia antes da Aula 04)<br><a class=\"btn-link-mobile\" href=\"./inspecao.html\">📱 Abrir ficha no celular</a>"
   },
   {
     "id": 3.1,
@@ -90,7 +90,7 @@ const SCHEDULE = [
       "lab"
     ],
     "noDia": [
-      "<strong>Debate:</strong> Inspeção Visual Não-Invasiva",
+      "<strong>Conversa:</strong> Siga a Energia (resultados da turma)",
       "Teoria dos circuitos prediais — Parte 1",
       "<strong>Prática 1:</strong> circuito simples de tomada e iluminação"
     ],
