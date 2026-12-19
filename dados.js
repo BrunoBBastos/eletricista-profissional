@@ -47,12 +47,15 @@ const SCHEDULE = [
     "modulo": "Introdução à Eletricidade (2/2)",
     "tags": [
       "sala",
-      "lab",
       "casa"
     ],
     "noDia": [
       "<strong>Debate:</strong> Caça às Placas de Casa",
-      "Circuitos e prática de medição"
+      "Resistores, efeito Joule e circuitos série, paralelo e misto",
+      "Capacitores, indutores e corrente alternada",
+      "Magnetismo, ímãs, eletroímã e indução eletromagnética (transformador)",
+      "Sistemas monofásico, bifásico e trifásico",
+      "<strong>Lança:</strong> Siga a Energia: da rua ao aterramento"
     ],
     "casa": "<strong>Lança (Casa):</strong> Siga a Energia: da rua ao aterramento → <strong>Prazo: 08/01/2027</strong> (1 dia antes da Aula 04)<br><a class=\"btn-link-mobile\" href=\"./inspecao.html\">📱 Abrir ficha no celular</a>"
   },
@@ -92,6 +95,7 @@ const SCHEDULE = [
     "noDia": [
       "<strong>Conversa:</strong> Siga a Energia (resultados da turma)",
       "Teoria dos circuitos prediais — Parte 1",
+      "<strong>Medição:</strong> multímetro e alicate amperímetro (tensão, continuidade, corrente)",
       "<strong>Prática 1:</strong> circuito simples de tomada e iluminação"
     ],
     "casa": "—"
