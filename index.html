@@ -481,8 +481,9 @@
           <p>Grau Profissionalizante — Natal/RN · Sábados, 08h00 às 14h00 · 15 Encontros (90h)</p>
         </div>
         <div class="controls">
-          <label for="aulaAtualSelect">📍 Onde estamos:</label>
-          <select id="aulaAtualSelect" title="Selecione a aula de hoje"></select>
+          <label for="aulaAtualSelect">Ver aula:</label>
+          <select id="aulaAtualSelect" title="Escolha uma aula para consultar (o 📍 'estamos aqui' é automático pela data)"></select>
+          <button class="btn-ghost" id="btnHoje" title="Voltar para a aula de hoje">📍 Hoje</button>
           <button class="btn-ghost" id="btnPrev" title="Aula anterior">◀</button>
           <button class="btn-ghost" id="btnNext" title="Próxima aula">▶</button>
           <button class="btn-ghost" id="btnProjector" title="Aumentar fonte para projetor">🖥️ Modo Projetor</button>
@@ -523,8 +524,8 @@
         </table>
       </div>
       <p style="font-size:0.84em; color:var(--muted); margin-top:0.65rem;">
-        💡 <em>Dica de uso em sala:</em> clique em qualquer linha de aula para movê-la para <strong>"📍 Estamos Aqui"</strong>. A seleção fica salva neste navegador.<br>
-        *Nota sobre 27/03/2027 (Sábado de Aleluia): caso haja recesso escolar na Semana Santa, a Aula 14 passa para 03/04/2027 e a Prova Final para 10/04/2027.
+        💡 <em>Dica de uso em sala:</em> clique em qualquer linha de aula para movê-la para <strong>"📍 Estamos Aqui"</strong>. O botão <strong>"📍 Hoje"</strong> volta para a aula do dia (o "Estamos Aqui" muda sozinho pela data).<br>
+        <span id="notaIncerta"></span>
       </p>
     </section>
 
@@ -541,170 +542,17 @@
     Material do Curso de Eletricista Profissional · Atualizado conforme diretrizes da turma (Natal/RN)
   </footer>
 
+  <script src="dados.js"></script>
   <script>
-    const SCHEDULE = [
-      {
-        id: 1, aula: "01", data: "05/12/2026", modulo: "Ética e Empreendedorismo",
-        tags: ["sala", "casa", "extra"],
-        noDia: [
-          "Apresentação do curso",
-          "Discussão em sala: <strong>Ética</strong> e <strong>Eletricista Empreendedor</strong>"
-        ],
-        casa: "<strong>Lança (Extra):</strong> Cartão de Identificação Profissional → <strong>Prazo: 02/04/2027*</strong> (1 dia antes da Prova Final)"
-      },
-      {
-        id: 2, aula: "02", data: "12/12/2026", modulo: "Introdução à Eletricidade (1/2)",
-        tags: ["sala", "casa"],
-        noDia: [
-          "Grandezas elétricas, Lei de Ohm e exercícios em sala"
-        ],
-        casa: "<strong>Lança (Casa):</strong> Caça às Placas de Casa → <strong>Prazo: 18/12/2026</strong> (1 dia antes da Aula 03)<br><a class=\"btn-link-mobile\" href=\"./caca-placas.html\">📱 Abrir ficha no celular</a>"
-      },
-      {
-        id: 3, aula: "03", data: "19/12/2026", modulo: "Introdução à Eletricidade (2/2)",
-        tags: ["sala", "lab", "casa"],
-        noDia: [
-          "<strong>Debate:</strong> Caça às Placas de Casa",
-          "Circuitos e prática de medição"
-        ],
-        casa: "<strong>Lança (Casa):</strong> Inspeção Visual Não-Invasiva → <strong>Prazo: 08/01/2027</strong> (1 dia antes da Aula 04)<br><a class=\"btn-link-mobile\" href=\"./inspecao.html\">📱 Abrir ficha no celular</a>"
-      },
-      {
-        id: 3.1, aula: "—", data: "26/12/2026", modulo: "Recesso Pós-Natal",
-        recess: true, tags: [],
-        noDia: ["Não há aula"],
-        casa: "—"
-      },
-      {
-        id: 3.2, aula: "—", data: "02/01/2027", modulo: "Recesso Ano Novo",
-        recess: true, tags: [],
-        noDia: ["Não há aula"],
-        casa: "—"
-      },
-      {
-        id: 4, aula: "04", data: "09/01/2027", modulo: "Práticas de Instalações Elétricas (1/3)",
-        tags: ["sala", "lab"],
-        noDia: [
-          "<strong>Debate:</strong> Inspeção Visual Não-Invasiva",
-          "Teoria dos circuitos prediais — Parte 1",
-          "<strong>Prática 1:</strong> circuito simples de tomada e iluminação"
-        ],
-        casa: "—"
-      },
-      {
-        id: 5, aula: "05", data: "16/01/2027", modulo: "Práticas de Instalações Elétricas (2/3)",
-        tags: ["sala", "lab"],
-        noDia: [
-          "Teoria dos circuitos prediais — Parte 2",
-          "<strong>Prática 2:</strong> conversão de aterramento em QDC",
-          "<strong>Kit Eletricista</strong> (em sala, sem entrega)"
-        ],
-        casa: "—"
-      },
-      {
-        id: 6, aula: "06", data: "23/01/2027", modulo: "Práticas de Instalações Elétricas (3/3)",
-        tags: ["sala", "lab", "casa"],
-        noDia: [
-          "Circuitos avançados e dispositivos inteligentes",
-          "<strong>Prática 3:</strong> aterramento TN-C-S",
-          "<strong>Kahoot I</strong> (revisão)",
-          "<strong>Conteúdos Extra</strong> (pedidos da turma para as próximas aulas)"
-        ],
-        casa: "<strong>Lança (Casa):</strong> Croqui de uma residência familiar com instalação elétrica → <strong>Prazo: 26/02/2027</strong> (1 dia antes do fim de Motores)"
-      },
-      {
-        id: 7, aula: "07", data: "30/01/2027", modulo: "Projetos e Orçamentos",
-        tags: ["sala", "casa", "extra"],
-        noDia: [
-          "<strong>Visita Pedagógica às Lojas</strong>",
-          "Mini-Projeto e Orçamento Predial em sala + grupos da Clínica Técnica Intercursos"
-        ],
-        casa: "<strong>Lança (Extra):</strong> Vídeo Curto de Portfólio → <strong>Prazo: 26/03/2027*</strong> (1 dia antes de Luminotécnica)"
-      },
-      {
-        id: 7.1, aula: "—", data: "06/02/2027", modulo: "Sábado de Carnaval",
-        recess: true, tags: [],
-        noDia: ["Não há aula"],
-        casa: "—"
-      },
-      {
-        id: 8, aula: "08", data: "13/02/2027", modulo: "Motores (1/3)",
-        tags: ["sala", "lab"],
-        noDia: [
-          "<strong>Oficina Caça ao Defeito</strong>",
-          "Janela para Clínica Técnica / Conteúdos Extra"
-        ],
-        casa: "—"
-      },
-      {
-        id: 9, aula: "09", data: "20/02/2027", modulo: "Motores (2/3)",
-        tags: ["lab"],
-        noDia: [
-          "<strong>Prática de Motores 1</strong>",
-          "Janela para Conteúdos Extra"
-        ],
-        casa: "—"
-      },
-      {
-        id: 10, aula: "10", data: "27/02/2027", modulo: "Motores (3/3)",
-        tags: ["sala", "lab"],
-        noDia: [
-          "<strong>Clínica Técnica Intercursos</strong>",
-          "<strong>Prática de Motores 2</strong> / fechamento de Motores"
-        ],
-        casa: "Entrega do Croqui encerrada em 26/02/2027"
-      },
-      {
-        id: 11, aula: "11", data: "06/03/2027", modulo: "Comandos Elétricos (1/3)",
-        tags: ["lab"],
-        noDia: [
-          "<strong>Prática em Quadro 1:</strong> partida direta"
-        ],
-        casa: "—"
-      },
-      {
-        id: 12, aula: "12", data: "13/03/2027", modulo: "Comandos Elétricos (2/3)",
-        tags: ["lab"],
-        noDia: [
-          "<strong>Prática em Quadro 2:</strong> reversão, intertravamento e sinalização"
-        ],
-        casa: "—"
-      },
-      {
-        id: 13, aula: "13", data: "20/03/2027", modulo: "Comandos Elétricos (3/3)",
-        tags: ["lab"],
-        noDia: [
-          "<strong>Prática em Quadro 3:</strong> estrela-triângulo, inversor de frequência e automação"
-        ],
-        casa: "—"
-      },
-      {
-        id: 14, aula: "14", data: "27/03/2027*", modulo: "Luminotécnica",
-        tags: ["lab", "sala"],
-        noDia: [
-          "<strong>Prática de Luminotécnica:</strong> iluminação, fitas de LED e fita RGB Wi-Fi",
-          "<strong>Kahoot II</strong> (revisão geral)"
-        ],
-        casa: "Entrega do Vídeo Curto encerrada em 26/03/2027*"
-      },
-      {
-        id: 15, aula: "15", data: "03/04/2027*", modulo: "Prova Final",
-        tags: ["sala"],
-        noDia: [
-          "Aplicação da <strong>Prova Institucional</strong> e encerramento"
-        ],
-        casa: "Entrega do Cartão Profissional encerrada em 02/04/2027*"
-      }
-    ];
-
+    // SCHEDULE e CURSO vêm de dados.js (GERADO por 00_FONTE/atualizar.py — não edite aqui).
     const ACTIVITIES = [
       {
         id: "caca-placas",
         title: "Caça às Placas de Casa",
-        sub: "Aulas 02 → 03 · Prazo: 18/12/2026",
+        sub: "Aulas 02 → 03 · Prazo: <!--AUTO:atividade.caca_placas.prazo-->18/12/2026<!--/AUTO-->",
         html: `
           <h2>🏷️ Caça às Placas de Casa</h2>
-          <p><strong>Lançamento:</strong> Aula 02 (12/12/2026) · <strong>Prazo de envio:</strong> 18/12/2026 · <strong>Debate:</strong> Aula 03 (19/12/2026)</p>
+          <p><strong>Lançamento:</strong> Aula 02 (<!--AUTO:aula.2.data-->12/12/2026<!--/AUTO-->) · <strong>Prazo de envio:</strong> <!--AUTO:atividade.caca_placas.prazo-->18/12/2026<!--/AUTO--> · <strong>Debate:</strong> Aula 03 (<!--AUTO:aula.3.data-->19/12/2026<!--/AUTO-->)</p>
           <div class="callout-danger">
             <strong>⚠️ CUIDADOS DE SEGURANÇA:</strong><br>
             1. <strong>Não desmonte nem desparafuse nada</strong> para achar a etiqueta.<br>
@@ -722,10 +570,10 @@
       {
         id: "inspecao",
         title: "Inspeção Visual Não-Invasiva",
-        sub: "Aulas 03 → 04 · Prazo: 08/01/2027",
+        sub: "Aulas 03 → 04 · Prazo: <!--AUTO:atividade.inspecao.prazo-->08/01/2027<!--/AUTO-->",
         html: `
           <h2>🔍 Inspeção Visual Não-Invasiva</h2>
-          <p><strong>Lançamento:</strong> Aula 03 (19/12/2026) · <strong>Prazo de envio:</strong> 08/01/2027 · <strong>Debate:</strong> Aula 04 (09/01/2027)</p>
+          <p><strong>Lançamento:</strong> Aula 03 (<!--AUTO:aula.3.data-->19/12/2026<!--/AUTO-->) · <strong>Prazo de envio:</strong> <!--AUTO:atividade.inspecao.prazo-->08/01/2027<!--/AUTO--> · <strong>Debate:</strong> Aula 04 (<!--AUTO:aula.4.data-->09/01/2027<!--/AUTO-->)</p>
           <div class="callout-danger">
             <strong>⚠️ REGRA DE OURO DE SEGURANÇA E PRIVACIDADE:</strong><br>
             1. <strong>Só os olhos e a câmera:</strong> no quadro (QDC), pode abrir a portinhola externa de acesso aos disjuntores (que costuma ser segura), mas <strong>é proibido desmontar, desparafusar, remover a tampa interna/espelho ou tocar em fios</strong>.<br>
@@ -754,7 +602,7 @@
         sub: "Janela Aulas 08–10 · Em grupo",
         html: `
           <h2>🎤 Clínica Técnica Intercursos ("Eletricista Explica ao Cliente")</h2>
-          <p><strong>Organização:</strong> Aula 07 (30/01/2027) · <strong>Execução:</strong> Janela das Aulas 08–10</p>
+          <p><strong>Organização:</strong> Aula 07 (<!--AUTO:aula.7.data-->30/01/2027<!--/AUTO-->) · <strong>Execução:</strong> Janela das Aulas 08–10</p>
           <p>Grupos visitam turmas de outros cursos da escola por <strong>10 a 15 minutos</strong> para orientar sobre riscos elétricos reais daquela profissão — treinando comunicação clara sem "eletriquês".</p>
           <div class="cards-grid">
             <div class="mini-card"><h4>🍳 Culinária / Gastronomia</h4><p>Sobrecarga em cozinhas, perigo de benjamins, tomada 20 A / TUE e proteção DR em áreas úmidas.</p></div>
@@ -777,31 +625,43 @@
         html: `
           <h2>📋 Demais Atividades e Práticas Planejadas</h2>
           <ul>
-            <li><strong>Cartão de Identificação Profissional (Extra · Aula 01 → Prazo 02/04/2027*):</strong> arte gerada com Meta AI (com opção de foto pessoal; se a IA errar texto, inserir texto limpo por cima depois).</li>
-            <li><strong>Caça às Placas de Casa (Aula 02 → Prazo 18/12/2026):</strong> levantamento de etiquetas (V, W, A) e cálculo de corrente em casa.</li>
+            <li><strong>Cartão de Identificação Profissional (Extra · Aula 01 → Prazo <!--AUTO:atividade.cartao.prazo-->02/04/2027*<!--/AUTO-->):</strong> arte gerada com Meta AI (com opção de foto pessoal; se a IA errar texto, inserir texto limpo por cima depois).</li>
+            <li><strong>Caça às Placas de Casa (Aula 02 → Prazo <!--AUTO:atividade.caca_placas.prazo-->18/12/2026<!--/AUTO-->):</strong> levantamento de etiquetas (V, W, A) e cálculo de corrente em casa.</li>
             <li><strong>Kit Eletricista (Aula 05 · em sala, sem entrega):</strong> pesquisa em grupo por loja de um conjunto básico de ferramentas, debatendo itens esquecidos e opcionais.</li>
-            <li><strong>Croqui de Residência Familiar (Aula 06 → Prazo 26/02/2027):</strong> desenho/croqui da instalação elétrica de uma residência familiar.</li>
+            <li><strong>Croqui de Residência Familiar (Aula 06 → Prazo <!--AUTO:atividade.croqui.prazo-->26/02/2027<!--/AUTO-->):</strong> desenho/croqui da instalação elétrica de uma residência familiar.</li>
             <li><strong>Visita Pedagógica + Orçamento (Aula 07):</strong> visita orientada a lojas de elétrica/eletrônica + mini-projeto e orçamento em sala.</li>
             <li><strong>Oficina Caça ao Defeito (Aula 08 — Motores 1/3):</strong> montagem de circuito, inserção secreta de defeito pelo próprio grupo, troca de baia para diagnóstico sem pôr a mão, conserto e vistoria.</li>
-            <li><strong>Vídeo Curto de Portfólio (Extra · Aula 07 → Prazo 26/03/2027*):</strong> vídeo curto apresentando seu trabalho com clareza e qualidade para redes sociais/WhatsApp.</li>
+            <li><strong>Vídeo Curto de Portfólio (Extra · Aula 07 → Prazo <!--AUTO:atividade.video.prazo-->26/03/2027*<!--/AUTO-->):</strong> vídeo curto apresentando seu trabalho com clareza e qualidade para redes sociais/WhatsApp.</li>
             <li><strong>Kahoot I e II (Aulas 06 e 14):</strong> revisões interativas em sala antes de encerrar instalações prediais e antes da prova final.</li>
           </ul>
         `
       }
     ];
 
-    const PORTAL_VERSION = "2026-12-12";
-    const DEFAULT_AULA = 2;
-    if (localStorage.getItem("ep_portal_version") !== PORTAL_VERSION) {
-      localStorage.setItem("ep_portal_version", PORTAL_VERSION);
-      localStorage.setItem("ep_aula_atual", String(DEFAULT_AULA));
-    }
-    let currentAula = Number(localStorage.getItem("ep_aula_atual") || DEFAULT_AULA);
     let currentFilter = "all";
     let currentActivity = ACTIVITIES[0].id;
 
     const selectEl = document.getElementById("aulaAtualSelect");
     const classItems = SCHEDULE.filter(x => !x.recess);
+
+    // ---- "Estamos aqui" automático, pela data (fuso de Natal/Fortaleza) ----
+    // Vira para a nova aula no dia do encontro (00h) e fica nela até o próximo encontro.
+    // Para testar/pré-visualizar: adicione ?hoje=AAAA-MM-DD ao endereço (ex.: ?hoje=2027-01-09).
+    function hojeISO() {
+      const q = new URLSearchParams(location.search).get("hoje");
+      if (/^\d{4}-\d{2}-\d{2}$/.test(q || "")) return q;
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Fortaleza", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    }
+    function dataISO(br) {
+      const m = String(br).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+    }
+    const HOJE = hojeISO();
+    const jaComecaram = classItems.filter(x => dataISO(x.data) && dataISO(x.data) <= HOJE);
+    const autoAula = jaComecaram.length ? jaComecaram[jaComecaram.length - 1].id : 0; // 0 = curso ainda não começou
+    let viewAula = autoAula || classItems[0].id; // aula em exibição (só consulta, não muda o "estamos aqui")
 
     classItems.forEach(item => {
       const opt = document.createElement("option");
@@ -809,17 +669,17 @@
       opt.textContent = `Aula ${item.aula} (${item.data}) — ${item.modulo}`;
       selectEl.appendChild(opt);
     });
-    selectEl.value = currentAula;
+    selectEl.value = viewAula;
 
     function renderSpotlight() {
-      const cur = classItems.find(x => x.id === currentAula) || classItems[0];
+      const cur = classItems.find(x => x.id === viewAula) || classItems[0];
       const idx = classItems.findIndex(x => x.id === cur.id) + 1;
       const pct = Math.round((idx / classItems.length) * 100);
 
       document.getElementById("spotlightBox").innerHTML = `
         <div class="spotlight-head">
           <div>
-            <span class="spotlight-badge">📍 ESTAMOS AQUI · Aula ${cur.aula} de ${classItems.length}</span>
+            <span class="spotlight-badge">${cur.id === autoAula ? "📍 ESTAMOS AQUI" : (cur.id < autoAula ? "✅ CONCLUÍDA" : "⏳ PRÓXIMA")} · Aula ${cur.aula} de ${classItems.length}</span>
             <strong style="margin-left:0.5rem; font-size:1.1em;">${cur.data} — ${cur.modulo}</strong>
           </div>
           <div class="progress-wrap">
@@ -865,20 +725,20 @@
           statusHtml = `<span class="badge b-recess">🌴 Recesso</span>`;
         } else {
           tr.classList.add("clickable");
-          if (item.id === currentAula) {
+          if (item.id === autoAula) {
             tr.classList.add("is-current");
             statusHtml = `<span class="badge b-now">📍 ESTAMOS AQUI</span>`;
-          } else if (item.id < currentAula) {
+          } else if (item.id < autoAula) {
             tr.classList.add("is-done");
             statusHtml = `<span class="badge b-done">✅ Concluída</span>`;
           } else {
             statusHtml = `<span class="badge b-next">⏳ Próxima</span>`;
           }
           tr.addEventListener("click", () => {
-            currentAula = item.id;
-            localStorage.setItem("ep_aula_atual", currentAula);
-            selectEl.value = currentAula;
-            renderAll();
+            viewAula = item.id;
+            selectEl.value = viewAula;
+            document.getElementById("notaIncerta").textContent = NOTA_INCERTA ? "*" + NOTA_INCERTA : "";
+    renderAll();
           });
         }
 
@@ -920,27 +780,27 @@
     }
 
     selectEl.addEventListener("change", (e) => {
-      currentAula = Number(e.target.value);
-      localStorage.setItem("ep_aula_atual", currentAula);
-      renderAll();
+      viewAula = Number(e.target.value);
+      document.getElementById("notaIncerta").textContent = NOTA_INCERTA ? "*" + NOTA_INCERTA : "";
+    renderAll();
     });
 
-    document.getElementById("btnPrev").addEventListener("click", () => {
-      if (currentAula > 1) {
-        currentAula--;
-        localStorage.setItem("ep_aula_atual", currentAula);
-        selectEl.value = currentAula;
-        renderAll();
+    function moverAula(delta) {
+      const i = classItems.findIndex(x => x.id === viewAula) + delta;
+      if (i >= 0 && i < classItems.length) {
+        viewAula = classItems[i].id;
+        selectEl.value = viewAula;
+        document.getElementById("notaIncerta").textContent = NOTA_INCERTA ? "*" + NOTA_INCERTA : "";
+    renderAll();
       }
-    });
-
-    document.getElementById("btnNext").addEventListener("click", () => {
-      if (currentAula < 15) {
-        currentAula++;
-        localStorage.setItem("ep_aula_atual", currentAula);
-        selectEl.value = currentAula;
-        renderAll();
-      }
+    }
+    document.getElementById("btnPrev").addEventListener("click", () => moverAula(-1));
+    document.getElementById("btnNext").addEventListener("click", () => moverAula(1));
+    document.getElementById("btnHoje").addEventListener("click", () => {
+      viewAula = autoAula || classItems[0].id;
+      selectEl.value = viewAula;
+      document.getElementById("notaIncerta").textContent = NOTA_INCERTA ? "*" + NOTA_INCERTA : "";
+    renderAll();
     });
 
     document.getElementById("btnProjector").addEventListener("click", (e) => {
@@ -966,6 +826,7 @@
       });
     });
 
+    document.getElementById("notaIncerta").textContent = NOTA_INCERTA ? "*" + NOTA_INCERTA : "";
     renderAll();
   </script>
 </body>
